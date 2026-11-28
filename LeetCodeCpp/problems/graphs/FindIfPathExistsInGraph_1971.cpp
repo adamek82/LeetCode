@@ -26,7 +26,7 @@ bool FindIfPathExistsInGraph_1971::validPathRecursiveDFS(
         graph[edge[1]].push_back(edge[0]);
     }
 
-    vector<int> visited(n, 0);
+    vector<bool> visited(n, false);
 
     return recursive_dfs(source, destination, graph, visited);
 }
@@ -130,13 +130,13 @@ bool FindIfPathExistsInGraph_1971::recursive_dfs(
     int node,
     int destination,
     const vector<vector<int>>& graph,
-    vector<int>& visited)
+    vector<bool>& visited)
 {
     if (node == destination) {
         return true;
     }
 
-    visited[node] = 1;
+    visited[node] = true;
 
     for (int neighbor : graph[node]) {
         if (!visited[neighbor] &&

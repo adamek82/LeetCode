@@ -28,5 +28,5 @@ private:
     bool recursive_dfs(int node,
                        int destination,
                        const std::vector<std::vector<int>>& graph,
-                       std::vector<int>& visited);
+                       std::vector<bool>& visited);
 };
