@@ -47,7 +47,7 @@ int RottingOranges_994::orangesRotting(vector<vector<int>>& grid)
             auto [x, y] = rottenQueue.front();
             rottenQueue.pop();
 
-            for (const auto& [dx, dy] : directions) {
+            for (const auto [dx, dy] : directions) {
                 const int nx = x + dx;
                 const int ny = y + dy;
 
