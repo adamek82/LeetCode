@@ -658,6 +658,14 @@ bool courseScheduleII_210_tests()
 bool pacificAtlantic_417_tests()
 {
     vector<PacificAtlanticTestCase> testCases = {
+        // Empty inputs
+        {{}, {}},
+        {{{}}, {}},
+
+        // Every cell in a single row or column borders both oceans.
+        {{{3, 1, 4, 2}}, {{0, 0}, {0, 1}, {0, 2}, {0, 3}}},
+        {{{3}, {1}, {4}, {2}}, {{0, 0}, {1, 0}, {2, 0}, {3, 0}}},
+
         // Example 1
         {{{1, 2, 2, 3, 5},
             {3, 2, 3, 4, 4},
