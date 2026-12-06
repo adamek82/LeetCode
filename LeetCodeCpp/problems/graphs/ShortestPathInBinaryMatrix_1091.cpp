@@ -40,7 +40,7 @@ int ShortestPathInBinaryMatrix_1091::shortestPathBinaryMatrix(vector<vector<int>
             return dist;
         }
 
-        for (const auto& [dr, dc] : directions) {
+        for (const auto [dr, dc] : directions) {
             const int nr = r + dr;
             const int nc = c + dc;
 
