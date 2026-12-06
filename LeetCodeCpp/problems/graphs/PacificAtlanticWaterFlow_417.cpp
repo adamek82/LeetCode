@@ -7,7 +7,8 @@
 
 using namespace std;
 
-vector<vector<int>> PacificAtlanticWaterFlow_417::pacificAtlantic(vector<vector<int>>& heights)
+vector<vector<int>> PacificAtlanticWaterFlow_417::pacificAtlantic(
+    vector<vector<int>>& heights)
 {
     if (heights.empty() || heights[0].empty()) {
         return {};
@@ -16,11 +17,12 @@ vector<vector<int>> PacificAtlanticWaterFlow_417::pacificAtlantic(vector<vector<
     const int rows = static_cast<int>(heights.size());
     const int cols = static_cast<int>(heights[0].size());
 
-    // Reverse-flow BFS: from ocean borders to cells that can flow into that ocean.
+    // Reverse-flow BFS from the respective ocean borders.
     const auto pacific = bfs(heights, 0, 0);
     const auto atlantic = bfs(heights, rows - 1, cols - 1);
 
     vector<vector<int>> result;
+
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
             if (pacific[r][c] && atlantic[r][c]) {
