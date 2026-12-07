@@ -5,16 +5,11 @@
 #include <queue>
 #include <utility>
 
+using namespace std;
+
 namespace {
 
 constexpr int EMPTY_ROOM = numeric_limits<int>::max();
-
-constexpr array<pair<int, int>, 4> DIRECTIONS = {{
-    {0, 1},
-    {1, 0},
-    {0, -1},
-    {-1, 0},
-}};
 
 } // namespace
 
@@ -23,6 +18,13 @@ void WallsAndGates_286::wallsAndGates(vector<vector<int>>& rooms)
     if (rooms.empty() || rooms.front().empty()) {
         return;
     }
+
+    static constexpr array<pair<int, int>, 4> directions{{
+        {0, 1},
+        {1, 0},
+        {0, -1},
+        {-1, 0},
+    }};
 
     const int rowCount = static_cast<int>(rooms.size());
     const int colCount = static_cast<int>(rooms.front().size());
@@ -41,7 +43,7 @@ void WallsAndGates_286::wallsAndGates(vector<vector<int>>& rooms)
         const auto [row, col] = cells.front();
         cells.pop();
 
-        for (const auto [rowOffset, colOffset] : DIRECTIONS) {
+        for (const auto [rowOffset, colOffset] : directions) {
             const int nextRow = row + rowOffset;
             const int nextCol = col + colOffset;
 
