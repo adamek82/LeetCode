@@ -26,30 +26,30 @@ void WallsAndGates_286::wallsAndGates(vector<vector<int>>& rooms)
 
     queue<pair<int, int>> cells;
 
-    for (int row = 0; row < rowCount; ++row) {
-        for (int col = 0; col < colCount; ++col) {
-            if (rooms[row][col] == 0) {
-                cells.emplace(row, col);
+    for (int r = 0; r < rowCount; ++r) {
+        for (int c = 0; c < colCount; ++c) {
+            if (rooms[r][c] == 0) {
+                cells.emplace(r, c);
             }
         }
     }
 
     while (!cells.empty()) {
-        const auto [row, col] = cells.front();
+        const auto [r, c] = cells.front();
         cells.pop();
 
-        for (const auto [rowOffset, colOffset] : directions) {
-            const int nextRow = row + rowOffset;
-            const int nextCol = col + colOffset;
+        for (const auto [dr, dc] : directions) {
+            const int nr = r + dr;
+            const int nc = c + dc;
 
-            if (nextRow < 0 || nextRow >= rowCount ||
-                nextCol < 0 || nextCol >= colCount ||
-                rooms[nextRow][nextCol] != emptyRoom) {
+            if (nr < 0 || nr >= rowCount ||
+                nc < 0 || nc >= colCount ||
+                rooms[nr][nc] != emptyRoom) {
                 continue;
             }
 
-            rooms[nextRow][nextCol] = rooms[row][col] + 1;
-            cells.emplace(nextRow, nextCol);
+            rooms[nr][nc] = rooms[r][c] + 1;
+            cells.emplace(nr, nc);
         }
     }
 }
