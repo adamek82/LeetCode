@@ -18,30 +18,30 @@ int MinCostToConnectAllPoints_1584::minCostConnectPointsHeap(vector<vector<int>>
     }
 
     // Educational sparse-graph-style Prim; for this complete graph prefer the O(n^2) array variant.
-    vector<bool> inMST(n, false);
+    vector<bool> used(n, false);
     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<>> minHeap;
 
     long long total = 0;
-    int pointsUsed = 0;
+    int count = 0;
 
     minHeap.emplace(0, 0);
 
-    while (pointsUsed < n) {
-        auto [currCost, currPoint] = minHeap.top();
+    while (count < n) {
+        auto [cost, v] = minHeap.top();
         minHeap.pop();
 
-        if (inMST[currPoint]) {
+        if (used[v]) {
             continue;
         }
 
-        total += currCost;
-        inMST[currPoint] = true;
-        ++pointsUsed;
+        total += cost;
+        used[v] = true;
+        ++count;
 
-        for (int nextPoint = 0; nextPoint < n; ++nextPoint) {
-            if (!inMST[nextPoint]) {
-                const int dist = manhattanDist(points[currPoint], points[nextPoint]);
-                minHeap.emplace(dist, nextPoint);
+        for (int u = 0; u < n; ++u) {
+            if (!used[u]) {
+                const int dist = manhattanDist(points[v], points[u]);
+                minHeap.emplace(dist, u);
             }
         }
     }
