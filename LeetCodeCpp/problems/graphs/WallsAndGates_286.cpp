@@ -7,18 +7,13 @@
 
 using namespace std;
 
-namespace {
-
-constexpr int EMPTY_ROOM = numeric_limits<int>::max();
-
-} // namespace
-
 void WallsAndGates_286::wallsAndGates(vector<vector<int>>& rooms)
 {
     if (rooms.empty() || rooms.front().empty()) {
         return;
     }
 
+    static constexpr int emptyRoom = numeric_limits<int>::max();
     static constexpr array<pair<int, int>, 4> directions{{
         {0, 1},
         {1, 0},
@@ -49,7 +44,7 @@ void WallsAndGates_286::wallsAndGates(vector<vector<int>>& rooms)
 
             if (nextRow < 0 || nextRow >= rowCount ||
                 nextCol < 0 || nextCol >= colCount ||
-                rooms[nextRow][nextCol] != EMPTY_ROOM) {
+                rooms[nextRow][nextCol] != emptyRoom) {
                 continue;
             }
 
