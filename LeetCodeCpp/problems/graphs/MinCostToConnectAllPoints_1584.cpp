@@ -51,38 +51,35 @@ int MinCostToConnectAllPoints_1584::minCostConnectPointsHeap(vector<vector<int>>
 
 int MinCostToConnectAllPoints_1584::minCostConnectPointsArray(vector<vector<int>>& points)
 {
-    const int n = static_cast<int>(points.size());
-    if (n == 0) {
-        return 0;
-    }
+    const auto n = std::ssize(points);
 
     vector<int> minDist(n, numeric_limits<int>::max());
     vector<bool> used(n, false);
 
-    long long total = 0;
     minDist[0] = 0;
+    int total = 0;
 
-    for (int it = 0; it < n; ++it) {
+    for (int k = 0; k < n; ++k) {
+        // 1. SELECT
         int v = -1;
-
         for (int i = 0; i < n; ++i) {
-            if (!used[i] && (v == -1 || minDist[i] < minDist[v])) {
+            if (!used[i] && (v == -1 || minDist[i] < minDist[v]))
                 v = i;
-            }
         }
 
+        // 2. ADD
         used[v] = true;
         total += minDist[v];
 
-        for (int u = 0; u < n; ++u) {
-            if (!used[u]) {
-                const int w = manhattanDist(points[v], points[u]);
-                minDist[u] = min(minDist[u], w);
-            }
+        // 3. UPDATE
+        for (int i = 0; i < n; ++i) {
+            if (!used[i])
+                minDist[i] = min(minDist[i],
+                                manhattanDist(points[v], points[i]));
         }
     }
 
-    return static_cast<int>(total);
+    return total;
 }
 
 int MinCostToConnectAllPoints_1584::manhattanDist(
