@@ -21,13 +21,13 @@ void WallsAndGates_286::wallsAndGates(vector<vector<int>>& rooms)
         {-1, 0},
     }};
 
-    const int rowCount = static_cast<int>(rooms.size());
-    const int colCount = static_cast<int>(rooms.front().size());
+    const int m = static_cast<int>(rooms.size());
+    const int n = static_cast<int>(rooms.front().size());
 
     queue<pair<int, int>> cells;
 
-    for (int r = 0; r < rowCount; ++r) {
-        for (int c = 0; c < colCount; ++c) {
+    for (int r = 0; r < m; ++r) {
+        for (int c = 0; c < n; ++c) {
             if (rooms[r][c] == 0) {
                 cells.emplace(r, c);
             }
@@ -42,8 +42,8 @@ void WallsAndGates_286::wallsAndGates(vector<vector<int>>& rooms)
             const int nr = r + dr;
             const int nc = c + dc;
 
-            if (nr < 0 || nr >= rowCount ||
-                nc < 0 || nc >= colCount ||
+            if (nr < 0 || nr >= m ||
+                nc < 0 || nc >= n ||
                 rooms[nr][nc] != emptyRoom) {
                 continue;
             }
