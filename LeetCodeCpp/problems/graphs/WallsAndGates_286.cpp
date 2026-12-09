@@ -13,7 +13,7 @@ void WallsAndGates_286::wallsAndGates(vector<vector<int>>& rooms)
         return;
     }
 
-    static constexpr int emptyRoom = numeric_limits<int>::max();
+    constexpr int emptyRoom = numeric_limits<int>::max();
     static constexpr array<pair<int, int>, 4> directions{{
         {0, 1},
         {1, 0},
