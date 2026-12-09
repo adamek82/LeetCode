@@ -21,10 +21,9 @@ int SlidingPuzzle_773::slidingPuzzle(vector<vector<int>>& board)
 
     const string target = "123450";
 
-    // Adjacent positions for each index in the flattened 2x3 board:
     // 0 1 2
     // 3 4 5
-    const vector<vector<int>> neighbors = {
+    static const vector<vector<int>> neighbors = {
         {1, 3},
         {0, 2, 4},
         {1, 5},
@@ -33,31 +32,38 @@ int SlidingPuzzle_773::slidingPuzzle(vector<vector<int>>& board)
         {2, 4}
     };
 
-    queue<pair<string, int>> q;
+    queue<string> q;
     unordered_set<string> visited;
 
-    q.push({start, 0});
+    q.push(start);
     visited.insert(start);
 
+    int steps = 0;
+
     while (!q.empty()) {
-        auto [current, steps] = q.front();
-        q.pop();
+        const size_t levelSize = q.size();
 
-        if (current == target) {
-            return steps;
-        }
+        for (size_t i = 0; i < levelSize; ++i) {
+            string current = q.front();
+            q.pop();
 
-        const int zeroPos = static_cast<int>(current.find('0'));
+            if (current == target) {
+                return steps;
+            }
 
-        for (int nextPos : neighbors[zeroPos]) {
-            string nextState = current;
-            swap(nextState[zeroPos], nextState[nextPos]);
+            const int zeroPos = static_cast<int>(current.find('0'));
 
-            if (!visited.count(nextState)) {
-                visited.insert(nextState);
-                q.push({nextState, steps + 1});
+            for (int nextPos : neighbors[zeroPos]) {
+                string nextState = current;
+                swap(nextState[zeroPos], nextState[nextPos]);
+
+                if (visited.insert(nextState).second) {
+                    q.push(nextState);
+                }
             }
         }
+
+        ++steps;
     }
 
     return -1;
