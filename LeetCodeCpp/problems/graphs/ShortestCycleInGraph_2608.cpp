@@ -37,7 +37,7 @@ int ShortestCycleInGraph_2608::findShortestCycle(
             vertices.pop();
 
             if (2 * distances[current] + 1 >= shortestCycle) {
-                continue;
+                break;
             }
 
             for (const int neighbor : adjacencyList[current]) {
