@@ -4,8 +4,6 @@
 #include <set>
 #include <vector>
 
-using namespace std;
-
 class ExamRoom_855 {
 public:
     explicit ExamRoom_855(int n);
@@ -27,8 +25,8 @@ private:
 
     const int n;
 
-    set<int> occupied;
-    priority_queue<Gap, vector<Gap>, GapCompare> gaps;
+    std::set<int> occupied;
+    std::priority_queue<Gap, std::vector<Gap>, GapCompare> gaps;
 
     int seatInGap(int left, int right) const;
     int distanceInGap(int left, int right) const;

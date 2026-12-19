@@ -1,5 +1,7 @@
 #include "SquaresOfSortedArray_977.h"
 
+using namespace std;
+
 /*
  * Squares of a Sorted Array (LeetCode 977)
  *

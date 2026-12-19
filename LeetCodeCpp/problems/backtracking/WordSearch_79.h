@@ -1,16 +1,15 @@
 #pragma once
+#include <cstddef>
 #include <vector>
 #include <string>
 
-using namespace std;
-
 class WordSearch_79 {
 public:
-    bool exist(vector<vector<char>>& board, string word);
+    bool exist(std::vector<std::vector<char>>& board, std::string word);
 private:
-    bool backtrack(vector<vector<char>>& board,
-    const string& word,
-    size_t row,
-    size_t col,
-    size_t index);
+    bool backtrack(std::vector<std::vector<char>>& board,
+    const std::string& word,
+    std::size_t row,
+    std::size_t col,
+    std::size_t index);
 };

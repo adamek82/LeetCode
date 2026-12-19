@@ -2,6 +2,8 @@
 #include <stack>
 #include <stdexcept>
 
+using namespace std;
+
 /*────────────────────────────────────────────────────────────────────────────
   Decode string of the form      ab[cd]{2}def  →  abcdcddef
 

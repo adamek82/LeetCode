@@ -1,10 +1,8 @@
 #pragma once
 #include <string>
 
-using namespace std;
-
 class ZigzagConversion_6 {
 public:
-    string convertRowWise(const string& s, int numRows);
-    string convertJumpPattern(const string& s, int numRows);
+    std::string convertRowWise(const std::string& s, int numRows);
+    std::string convertJumpPattern(const std::string& s, int numRows);
 };

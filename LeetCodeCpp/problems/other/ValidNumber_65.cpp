@@ -1,5 +1,7 @@
 #include "ValidNumber_65.h"
 
+using namespace std;
+
 bool ValidNumber_65::isNumber(const string& s) const
 {
     bool seenDigit = false;

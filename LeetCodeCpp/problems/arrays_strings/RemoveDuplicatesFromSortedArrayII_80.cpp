@@ -1,5 +1,7 @@
 #include "RemoveDuplicatesFromSortedArrayII_80.h"
 
+using namespace std;
+
 int RemoveDuplicatesFromSortedArrayII_80::removeDuplicates(vector<int>& nums)
 {
     size_t write = 0;

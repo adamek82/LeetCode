@@ -399,7 +399,7 @@ bool lruCache_146_tests()
 
 namespace TestsLinkedLists {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic traversal and local pointer updates in linked lists

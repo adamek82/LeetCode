@@ -1,6 +1,8 @@
 #include "MergeKSortedLists_23.h"
 #include <queue>
 
+using namespace std;
+
 /*  ============================================================================
  *  Merge K Sorted Lists — High-level Algorithm Overview
  *  ----------------------------------------------------------------------------

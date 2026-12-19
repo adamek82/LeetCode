@@ -1,5 +1,7 @@
 #include "SpiralMatrix_54.h"
 
+using namespace std;
+
 vector<int> SpiralMatrix_54::spiralOrder(const vector<vector<int>>& matrix)
 {
     if (matrix.empty() || matrix[0].empty()) {

@@ -1,5 +1,7 @@
 #include "FindMinimumInRotatedSortedArray_153.h"
 
+using namespace std;
+
 // Boundary binary search over a rotated sorted array.
 // See Docs/Algorithms/Binary_Search.md for the minimum-in-rotated-array pattern.
 int FindMinimumInRotatedSortedArray_153::findMin(vector<int> &nums)

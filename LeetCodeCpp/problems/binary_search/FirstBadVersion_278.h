@@ -1,8 +1,6 @@
 #pragma once
 #include <vector>
 
-using namespace std;
-
 /*
  * 278. First Bad Version
  * ----------------------

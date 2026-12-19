@@ -1,6 +1,8 @@
 #include "ReverseString_344.h"
 #include <utility>  // for std::swap
 
+using namespace std;
+
 /*
  * Reverse String (LeetCode 344)
  *

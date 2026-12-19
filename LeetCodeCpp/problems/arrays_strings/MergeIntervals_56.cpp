@@ -1,6 +1,8 @@
 #include "MergeIntervals_56.h"
 #include <algorithm>
 
+using namespace std;
+
 vector<vector<int>> MergeIntervals_56::merge(vector<vector<int>>& intervals)
 {
     sort(intervals.begin(), intervals.end());

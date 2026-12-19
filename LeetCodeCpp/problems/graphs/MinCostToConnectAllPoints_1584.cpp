@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <functional>
+#include <iterator>
 #include <limits>
 #include <queue>
 #include <utility>
@@ -51,7 +52,7 @@ int MinCostToConnectAllPoints_1584::minCostConnectPointsHeap(vector<vector<int>>
 
 int MinCostToConnectAllPoints_1584::minCostConnectPointsArray(vector<vector<int>>& points)
 {
-    const auto n = std::ssize(points);
+    const auto n = ssize(points);
 
     vector<int> minDist(n, numeric_limits<int>::max());
     vector<bool> used(n, false);

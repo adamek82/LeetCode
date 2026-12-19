@@ -5,6 +5,8 @@
 #include <cmath>
 #include <iomanip>
 
+using namespace std;
+
 // Create a binary tree from a vector (level-by-level)
 template <typename T>
 TreeNode<T>* TreeUtils::vectorToTree(const vector<optional<T>>& values)

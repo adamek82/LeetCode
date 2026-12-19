@@ -1,6 +1,5 @@
 #pragma once
 #include <vector>
-using namespace std;
 
 /*
  * Top K Frequent Elements (LeetCode 347)
@@ -18,5 +17,5 @@ using namespace std;
  */
 class TopKFrequentElements_347 {
 public:
-    vector<int> topKFrequent(const vector<int>& nums, int k);
+    std::vector<int> topKFrequent(const std::vector<int>& nums, int k);
 };

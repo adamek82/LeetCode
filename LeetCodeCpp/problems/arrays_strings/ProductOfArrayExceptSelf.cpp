@@ -1,5 +1,7 @@
 #include "ProductOfArrayExceptSelf.h"
 
+using namespace std;
+
 vector<int> ProductOfArrayExceptSelf::productExceptSelf(const vector<int>& nums)
 {
     vector<int> result(nums.size(), 1);

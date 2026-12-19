@@ -1,5 +1,7 @@
 #include "JewelsAndStones_771.h"
 
+using namespace std;
+
 /*
  * Jewels and Stones (LeetCode 771)
  *

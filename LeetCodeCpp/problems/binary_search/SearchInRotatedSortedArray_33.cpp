@@ -1,5 +1,7 @@
 #include "SearchInRotatedSortedArray_33.h"
 
+using namespace std;
+
 // Exact binary search over a rotated sorted array.
 // See Docs/Algorithms/Binary_Search.md for the rotated-array search pattern.
 int SearchInRotatedSortedArray_33::search(vector<int>& nums, int target)

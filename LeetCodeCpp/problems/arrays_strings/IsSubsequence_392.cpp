@@ -2,6 +2,8 @@
 #include <algorithm>
 #include <cassert>
 
+using namespace std;
+
 void IsSubsequence_392::preprocess_PosIndex(const string& t)
 {
     t_ = t;

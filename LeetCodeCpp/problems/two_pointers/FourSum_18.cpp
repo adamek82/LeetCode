@@ -1,6 +1,8 @@
 #include "FourSum_18.h"
 #include <algorithm>
 
+using namespace std;
+
 /*
  * FourSum (LeetCode 18)
  *

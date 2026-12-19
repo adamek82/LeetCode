@@ -171,7 +171,7 @@ bool addBinary_67_tests()
 
 namespace TestsBitManipulation {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic integer representation and bit-counting

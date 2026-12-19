@@ -1,5 +1,7 @@
 #include "FizzBuzz_412.h"
 
+using namespace std;
+
 vector<string> FizzBuzz_412::fizzBuzz(int n)
 {
     vector<string> ans;

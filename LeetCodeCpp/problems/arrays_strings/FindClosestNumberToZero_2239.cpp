@@ -1,6 +1,8 @@
 #include "FindClosestNumberToZero_2239.h"
 #include <cstdlib>
 
+using namespace std;
+
 int FindClosestNumberToZero_2239::findClosestNumber(const vector<int>& nums)
 {
     int best = nums[0];

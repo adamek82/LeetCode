@@ -1,8 +1,6 @@
 #pragma once
 #include <vector>
 
-using namespace std;
-
 /*
  * 706. Design HashMap (LeetCode)
  *
@@ -29,5 +27,5 @@ private:
     static constexpr int kMaxKey = 1'000'000;
     static constexpr int kMissing = -1;
 
-    vector<int> values_; // direct-address table
+    std::vector<int> values_; // direct-address table
 };

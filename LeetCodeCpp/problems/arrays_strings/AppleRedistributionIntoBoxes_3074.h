@@ -1,9 +1,7 @@
 #pragma once
 #include <vector>
 
-using namespace std;
-
 class AppleRedistributionIntoBoxes_3074 {
 public:
-    int minimumBoxes(vector<int>& apple, vector<int>& capacity);
+    int minimumBoxes(std::vector<int>& apple, std::vector<int>& capacity);
 };

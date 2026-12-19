@@ -1,6 +1,8 @@
 #include "BestTimeToBuyAndSellStock_121.h"
 #include <limits>
 
+using namespace std;
+
 int BestTimeToBuyAndSellStock_121::maxProfit(const vector<int>& prices)
 {
     int minPrice = numeric_limits<int>::max();

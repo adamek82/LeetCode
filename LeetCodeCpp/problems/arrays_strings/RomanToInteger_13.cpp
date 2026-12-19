@@ -1,5 +1,7 @@
 #include "RomanToInteger_13.h"
 
+using namespace std;
+
 namespace {
 
 int value(char c)

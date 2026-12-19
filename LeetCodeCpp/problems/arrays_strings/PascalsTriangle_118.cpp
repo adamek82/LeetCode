@@ -1,5 +1,7 @@
 #include "PascalsTriangle_118.h"
 
+using namespace std;
+
 /*
  * Pascal's Triangle (LeetCode 118)
  *

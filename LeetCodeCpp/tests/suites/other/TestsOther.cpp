@@ -146,7 +146,7 @@ bool validNumber_65_tests()
 
 namespace TestsOther {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Problems that do not fit cleanly into the main technique-based categories

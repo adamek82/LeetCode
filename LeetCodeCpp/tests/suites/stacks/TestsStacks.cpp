@@ -288,7 +288,7 @@ bool maximalRectangle_85_tests()
 
 namespace TestsStacks {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic stack simulation for push/pop-style processing

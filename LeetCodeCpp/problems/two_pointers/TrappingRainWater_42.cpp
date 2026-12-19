@@ -1,6 +1,8 @@
 #include "TrappingRainWater_42.h"
 #include <algorithm>
 
+using namespace std;
+
 /*
  * Approach — two-pointer with running maxima
  * -----------------------------------------

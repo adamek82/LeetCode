@@ -1,5 +1,7 @@
 #include "MergeStringsAlternately_1768.h"
 
+using namespace std;
+
 string MergeStringsAlternately_1768::mergeAlternately(const string& word1, const string& word2)
 {
     string out;

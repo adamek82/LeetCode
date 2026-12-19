@@ -1,6 +1,8 @@
 #include "KthLargestElementInArray_215.h"
 #include <queue>
 
+using namespace std;
+
 /*
  * Max-heap approach:
  * 1) Insert all elements into a max-heap.

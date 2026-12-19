@@ -2,9 +2,7 @@
 
 #include <vector>
 
-using namespace std;
-
 class ValidSudoku_36 {
 public:
-    bool isValidSudoku(const vector<vector<char>>& board) const;
+    bool isValidSudoku(const std::vector<std::vector<char>>& board) const;
 };

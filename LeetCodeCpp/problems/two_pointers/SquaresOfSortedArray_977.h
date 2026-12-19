@@ -1,9 +1,7 @@
 #pragma once
 #include <vector>
 
-using namespace std;
-
 class SquaresOfSortedArray_977 {
 public:
-    vector<int> sortedSquares(const vector<int>& nums);
+    std::vector<int> sortedSquares(const std::vector<int>& nums);
 };

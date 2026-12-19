@@ -1,6 +1,8 @@
 #include "HIndex_274.h"
 #include <algorithm>
 
+using namespace std;
+
 int HIndex_274::hIndex(const vector<int>& citations)
 {
     const int n = static_cast<int>(citations.size());

@@ -2,10 +2,8 @@
 #include <string>
 #include <vector>
 
-using namespace std;
-
 class GroupAnagrams_49 {
 public:
-    vector<vector<string>> groupAnagrams_sorting(vector<string>& strs);
-    vector<vector<string>> groupAnagrams_counting(vector<string>& strs);
+    std::vector<std::vector<std::string>> groupAnagrams_sorting(std::vector<std::string>& strs);
+    std::vector<std::vector<std::string>> groupAnagrams_counting(std::vector<std::string>& strs);
 };

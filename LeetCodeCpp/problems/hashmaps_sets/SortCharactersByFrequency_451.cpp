@@ -2,6 +2,8 @@
 #include <vector>
 #include <unordered_map>
 
+using namespace std;
+
 string SortCharactersByFrequency_451::frequencySort(string s)
 {
     // 1. Count frequencies

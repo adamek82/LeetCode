@@ -1,5 +1,7 @@
 #include "DailyTemperatures_739.h"
 
+using namespace std;
+
 /*
  * Daily Temperatures (LeetCode 739) — Monotonic Stack (decreasing by temperature)
  *

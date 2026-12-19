@@ -1,5 +1,7 @@
 #include "MergeSortedArray_88.h"
 
+using namespace std;
+
 void MergeSortedArray_88::merge(vector<int>& nums1, int m, const vector<int>& nums2, int n)
 {
     int i = m - 1;

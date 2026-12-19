@@ -1,6 +1,8 @@
 #include "SudokuSolver_37.h"
 #include <bit>
 
+using namespace std;
+
 /*
  * Sudoku Solver (LeetCode 37)
  *

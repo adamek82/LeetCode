@@ -2,6 +2,8 @@
 #include <queue>
 #include <unordered_map>
 
+using namespace std;
+
 vector<string> TopKFrequentWords_692::topKFrequent(vector<string> &words, int k)
 {
     // Count the frequency of each word.

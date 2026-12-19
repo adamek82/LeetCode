@@ -4,6 +4,8 @@
 #include <set>
 #include <unordered_map>
 
+using namespace std;
+
 namespace TestUtils {
 
 /* ------------------------ Printing ------------------------ */

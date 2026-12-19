@@ -1,6 +1,8 @@
 #include "Permutations_46.h"
 #include <utility>  // IWYU: std::swap (don't rely on MSVC transitive includes)
 
+using namespace std;
+
 /*
  * LeetCode 46 — Permutations
  *

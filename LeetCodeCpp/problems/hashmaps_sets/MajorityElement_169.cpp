@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <unordered_map>
 
+using namespace std;
+
 int MajorityElement_169::majorityElementBoyerMoore(const vector<int>& nums) const
 {
     int candidate = nums.front();
@@ -60,5 +62,5 @@ int MajorityElement_169::majorityElementBitCounting(const vector<int>& nums) con
         }
     }
 
-    return std::bit_cast<int32_t>(result);
+    return bit_cast<int32_t>(result);
 }

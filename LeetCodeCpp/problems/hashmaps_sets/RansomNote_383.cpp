@@ -1,6 +1,8 @@
 #include "RansomNote_383.h"
 #include <vector>
 
+using namespace std;
+
 /*
  * Ransom Note (LeetCode 383)
  *

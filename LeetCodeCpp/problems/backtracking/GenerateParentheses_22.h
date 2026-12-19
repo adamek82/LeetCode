@@ -1,13 +1,12 @@
 #pragma once
 #include <vector>
 #include <string>
-using namespace std;
 
 class GenerateParentheses_22 {
 public:
-    vector<string> generateParenthesis(int n);
+    std::vector<std::string> generateParenthesis(int n);
 
 private:
     static void dfs(int openLeft, int closeLeft,
-                    string& cur, vector<string>& out);
+                    std::string& cur, std::vector<std::string>& out);
 };

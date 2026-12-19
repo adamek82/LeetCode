@@ -1,5 +1,7 @@
 #include "WordSearch_79.h"
 
+using namespace std;
+
 bool WordSearch_79::exist(vector<vector<char>>& board, string word)
 {
     if (word.empty()) {

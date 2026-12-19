@@ -1,11 +1,9 @@
 #pragma once
 #include <vector>
 
-using namespace std;
-
 class MinHeap {
 private:
-    vector<int> heap; // 1-based index
+    std::vector<int> heap; // 1-based index
 
     void upheap(int idx);
     void downheap(int idx);

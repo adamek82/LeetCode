@@ -555,7 +555,7 @@ bool wildcardMatching_44_tests()
 
 namespace TestsDynamicProgramming {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Introductory 1D DP with direct state transitions

@@ -2,6 +2,7 @@
 
 #include <climits>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "tests/test_cases/TestCasesArraysStrings.h"
@@ -385,7 +386,7 @@ bool isSubsequence_392_nextpos_tests()
 
 namespace TestsBasicArraysStrings {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Simple iteration, counting, and basic array/string traversal

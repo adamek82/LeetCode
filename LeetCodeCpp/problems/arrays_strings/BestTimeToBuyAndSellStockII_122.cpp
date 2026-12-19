@@ -1,5 +1,7 @@
 #include "BestTimeToBuyAndSellStockII_122.h"
 
+using namespace std;
+
 int BestTimeToBuyAndSellStockII_122::maxProfit_DailyDiffs(
     const vector<int>& prices)
 {

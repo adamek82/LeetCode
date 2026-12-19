@@ -1,6 +1,8 @@
 #include "JumpGameII_45.h"
 #include <algorithm>
 
+using namespace std;
+
 int JumpGameII_45::jump(vector<int>& nums)
 {
     const int n = static_cast<int>(nums.size());

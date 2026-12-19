@@ -1,6 +1,8 @@
 #include "HouseRobber_198.h"
 #include <algorithm>
 
+using namespace std;
+
 int HouseRobber_198::rob(const vector<int>& nums)
 {
     int prev2 = 0;

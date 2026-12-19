@@ -4,6 +4,7 @@
 #include <limits>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "tests/test_cases/TestCasesTrees.h"
@@ -984,7 +985,7 @@ bool implementTrie_208_tests()
     // Move constructor
     {
         Trie original({"apple", "banana"});
-        Trie moved(std::move(original));
+        Trie moved(move(original));
 
         if (!assertEqScalar("Trie 208 move constructor: apple",
                             true, moved.search("apple")) ||
@@ -999,7 +1000,7 @@ bool implementTrie_208_tests()
         Trie source({"apple", "banana"});
         Trie destination({"orange"});
 
-        destination = std::move(source);
+        destination = move(source);
 
         if (!assertEqScalar("Trie 208 move assignment: apple",
                             true, destination.search("apple")) ||
@@ -1018,7 +1019,7 @@ bool implementTrie_208_tests()
 
 namespace TestsTrees {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic tree traversal, inspection, and structural transformation

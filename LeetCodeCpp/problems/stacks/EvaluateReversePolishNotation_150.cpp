@@ -3,6 +3,8 @@
 #include <cstdlib>
 #include <stdexcept>
 
+using namespace std;
+
 int EvaluateReversePolishNotation_150::evalRPN(vector<string> &tokens)
 {
     stack<int> stk;

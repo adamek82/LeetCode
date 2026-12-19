@@ -1,6 +1,8 @@
 #include "LongestCommonPrefix_14.h"
 #include <algorithm>
 
+using namespace std;
+
 string LongestCommonPrefix_14::longestCommonPrefix_Horizontal(const vector<string>& strs) const
 {
     if (strs.empty()) {

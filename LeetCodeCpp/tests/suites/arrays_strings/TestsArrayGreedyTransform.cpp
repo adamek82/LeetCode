@@ -242,7 +242,7 @@ bool zigzagConversion_6_tests()
 
 namespace TestsArrayGreedyTransform {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Greedy scans, prefix thinking, and simple counting ideas

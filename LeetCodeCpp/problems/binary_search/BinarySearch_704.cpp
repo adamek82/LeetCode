@@ -1,5 +1,7 @@
 #include "BinarySearch_704.h"
 
+using namespace std;
+
 // Classic closed-interval binary search.
 // See Docs/Algorithms/Binary_Search.md for invariants and correctness proof.
 int BinarySearch_704::search(vector<int> &nums, int target)

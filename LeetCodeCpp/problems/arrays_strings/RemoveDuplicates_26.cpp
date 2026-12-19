@@ -1,5 +1,7 @@
 #include "RemoveDuplicates_26.h"
 
+using namespace std;
+
 int RemoveDuplicates_26::removeDuplicates(vector<int>& nums)
 {
     if (nums.empty()) {

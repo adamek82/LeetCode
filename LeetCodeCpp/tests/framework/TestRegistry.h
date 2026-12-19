@@ -55,7 +55,7 @@ inline bool runAllTests(const Entry* begin,
     return true;
 }
 
-template <size_t N>
+template <std::size_t N>
 inline bool runAllTests(const Entry (&tests)[N],
                         std::ostream& out = std::cout)
 {

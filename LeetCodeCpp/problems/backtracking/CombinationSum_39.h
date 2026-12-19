@@ -1,12 +1,11 @@
 #pragma once
 #include <vector>
-using namespace std;
 
 class CombinationSum_39 {
 public:
-    vector<vector<int>> combinationSum(vector<int>& candidates, int target);
+    std::vector<std::vector<int>> combinationSum(std::vector<int>& candidates, int target);
 
 private:
-    static void dfs(int start, int remain, const vector<int>& cand,
-                    vector<int>& cur, vector<vector<int>>& out);
+    static void dfs(int start, int remain, const std::vector<int>& cand,
+                    std::vector<int>& cur, std::vector<std::vector<int>>& out);
 };

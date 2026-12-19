@@ -1,6 +1,8 @@
 #include "MissingNumber_268.h"
 #include <numeric>
 
+using namespace std;
+
 int MissingNumber_268::missingNumber(vector<int> &nums)
 {
     long long n = nums.size();                           // make sure the formula runs in 64-bit

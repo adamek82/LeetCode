@@ -7,15 +7,13 @@
 #include <string>
 #include <vector>
 
-using namespace std;
-
 class TreeUtils {
 public:
     template <typename T>
-    static TreeNode<T>* vectorToTree(const vector<optional<T>>& values);
+    static TreeNode<T>* vectorToTree(const std::vector<std::optional<T>>& values);
 
     template <typename T>
-    static string toLevelOrderString(TreeNode<T>* root);
+    static std::string toLevelOrderString(TreeNode<T>* root);
 
     template <typename T>
     static void printTree(TreeNode<T>* root);
@@ -35,10 +33,10 @@ public:
     };
 
     template <typename T>
-    using UniqueTree = unique_ptr<TreeNode<T>, TreeDeleter<T>>;
+    using UniqueTree = std::unique_ptr<TreeNode<T>, TreeDeleter<T>>;
 
     template <typename T>
-    static UniqueTree<T> makeUniqueTree(const vector<optional<T>>& values)
+    static UniqueTree<T> makeUniqueTree(const std::vector<std::optional<T>>& values)
     {
         return UniqueTree<T>(vectorToTree<T>(values));
     }
@@ -53,7 +51,7 @@ public:
 
 private:
     template <typename T>
-    static void printNodeInternal(const vector<TreeNode<T>*>& nodes, int level, int maxLevel);
+    static void printNodeInternal(const std::vector<TreeNode<T>*>& nodes, int level, int maxLevel);
 
     static void printWhitespaces(int count);
 
@@ -61,5 +59,5 @@ private:
     static int maxLevel(TreeNode<T>* node);
 
     template <typename T>
-    static bool isAllElementsNull(const vector<TreeNode<T>*>& nodes);
+    static bool isAllElementsNull(const std::vector<TreeNode<T>*>& nodes);
 };

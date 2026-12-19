@@ -1,5 +1,7 @@
 #include "SummaryRanges_228.h"
 
+using namespace std;
+
 vector<string> SummaryRanges_228::summaryRanges(const vector<int>& nums)
 {
     vector<string> ranges;

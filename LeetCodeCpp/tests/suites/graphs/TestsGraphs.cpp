@@ -1314,7 +1314,7 @@ bool islandPerimeter_463_tests()
 
 namespace TestsGraphs {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic graph / grid traversal for reachability and connected components

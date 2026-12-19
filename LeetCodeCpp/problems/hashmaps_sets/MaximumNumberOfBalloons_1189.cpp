@@ -2,6 +2,8 @@
 #include <array>
 #include <limits>
 
+using namespace std;
+
 /*
  * Fixed-size frequency counting for the word "balloon".
  *

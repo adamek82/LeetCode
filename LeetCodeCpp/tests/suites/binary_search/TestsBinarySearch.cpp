@@ -283,7 +283,7 @@ bool searchInRotatedSortedArray_33_tests()
 
 namespace TestsBinarySearch {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic binary search on sorted arrays and monotonic positions

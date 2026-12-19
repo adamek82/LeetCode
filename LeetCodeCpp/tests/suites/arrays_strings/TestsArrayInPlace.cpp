@@ -413,7 +413,7 @@ bool setMatrixZeroes_73_tests()
 
 namespace TestsArrayInPlace {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // In-place array updates and two-pointer style compaction/merge

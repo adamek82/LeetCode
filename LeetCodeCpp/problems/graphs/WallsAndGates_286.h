@@ -2,9 +2,7 @@
 
 #include <vector>
 
-using namespace std;
-
 class WallsAndGates_286 {
 public:
-    void wallsAndGates(vector<vector<int>>& rooms);
+    void wallsAndGates(std::vector<std::vector<int>>& rooms);
 };

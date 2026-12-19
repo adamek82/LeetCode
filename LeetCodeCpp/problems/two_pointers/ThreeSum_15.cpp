@@ -1,6 +1,8 @@
 #include "ThreeSum_15.h"
 #include <algorithm>
 
+using namespace std;
+
 /*
  * ThreeSum (LeetCode 15)
  *

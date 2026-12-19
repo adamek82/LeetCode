@@ -1,6 +1,8 @@
 #include "NumberOf1Bits_191.h"
 #include <array>
 
+using namespace std;
+
 /*
  * 191. Number of 1 Bits — two implementations
  * -------------------------------------------

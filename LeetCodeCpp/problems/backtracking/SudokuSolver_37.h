@@ -1,23 +1,23 @@
 #pragma once
+#include <utility>
 #include <vector>
-using namespace std;
 
 class SudokuSolver_37 {
 public:
     // Implementation 1: plain backtracking with row/column/box scanning.
-    void solveSudoku_PlainBacktracking(vector<vector<char>>& board);
+    void solveSudoku_PlainBacktracking(std::vector<std::vector<char>>& board);
 
     // Implementation 2: backtracking with bit masks and MRV-style choice.
-    void solveSudoku_BitMasks(vector<vector<char>>& board);
+    void solveSudoku_BitMasks(std::vector<std::vector<char>>& board);
 
 private:
     // Plain backtracking helpers
-    bool backtrackPlain(vector<vector<char>>& board);
-    bool isValidPlain(const vector<vector<char>>& board, int row, int col, char ch);
+    bool backtrackPlain(std::vector<std::vector<char>>& board);
+    bool isValidPlain(const std::vector<std::vector<char>>& board, int row, int col, char ch);
 
     // Bit-mask backtracking helpers
-    bool backtrackBitMasks(vector<vector<char>>& board,
-                           vector<pair<int, int>>& empty,
+    bool backtrackBitMasks(std::vector<std::vector<char>>& board,
+                           std::vector<std::pair<int, int>>& empty,
                            int pos,
                            int rowMask[9],
                            int colMask[9],

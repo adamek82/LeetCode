@@ -2,6 +2,8 @@
 #include <unordered_set>
 #include <algorithm>
 
+using namespace std;
+
 /*
  * Hash-set based expected O(n) solution.
  *

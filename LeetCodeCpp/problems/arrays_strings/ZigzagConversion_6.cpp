@@ -2,6 +2,8 @@
 #include <algorithm>
 #include <vector>
 
+using namespace std;
+
 string ZigzagConversion_6::convertRowWise(const string& s, int numRows)
 {
     if (numRows == 1 || s.size() <= static_cast<size_t>(numRows)) {

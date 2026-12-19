@@ -2,6 +2,8 @@
 #include <algorithm> // sort
 #include <functional> // greater
 
+using namespace std;
+
 /*
  * 3074. Apple Redistribution into Boxes
  * -------------------------------------

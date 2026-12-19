@@ -1,6 +1,8 @@
 #include "Base7_504.h"
 #include <algorithm> // reverse
 
+using namespace std;
+
 /*
  * 504. Base 7 — repeated division with sign handling
  * --------------------------------------------------

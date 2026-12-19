@@ -1,6 +1,8 @@
 #include "SortColors_75.h"
 #include <array>
 
+using namespace std;
+
 void SortColors_75::sortColors_threeTails(vector<int>& nums)
 {
     int zeroEnd = -1;

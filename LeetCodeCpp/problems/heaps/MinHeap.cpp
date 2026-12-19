@@ -2,6 +2,8 @@
 #include <iostream>
 #include <stdexcept>
 
+using namespace std;
+
 // Constructor
 MinHeap::MinHeap()
 {

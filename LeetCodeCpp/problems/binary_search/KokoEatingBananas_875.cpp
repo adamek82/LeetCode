@@ -1,6 +1,8 @@
 #include "KokoEatingBananas_875.h"
 #include <algorithm>
 
+using namespace std;
+
 // Binary search on the answer: find the smallest feasible eating speed.
 // See Docs/Algorithms/Binary_Search.md for the "first true" pattern.
 bool KokoEatingBananas_875::canFinish(const vector<int>& piles, int h, int k)

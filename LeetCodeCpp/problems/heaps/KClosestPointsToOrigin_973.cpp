@@ -3,6 +3,8 @@
 #include <ctime>     // time
 #include <queue>     // priority_queue
 
+using namespace std;
+
 /* ---------- Helpers ---------------------------------------------------- */
 // Squared distance from the origin (safer in 64-bit).
 long long KClosestPointsToOrigin_973::distSq(const Point& p)

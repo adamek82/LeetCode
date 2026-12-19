@@ -1,6 +1,8 @@
 #include "ValidAnagram_242.h"
 #include <vector>
 
+using namespace std;
+
 /*
  * Valid Anagram (LeetCode 242)
  *

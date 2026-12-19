@@ -1,6 +1,8 @@
 #include "LastStoneWeight_1046.h"
 #include <queue>
 
+using namespace std;
+
 /*
  * Last Stone Weight (LeetCode 1046)
  *

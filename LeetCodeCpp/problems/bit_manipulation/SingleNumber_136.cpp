@@ -1,5 +1,7 @@
 #include "SingleNumber_136.h"
 
+using namespace std;
+
 /*
  * 136. Single Number — XOR trick
  * ------------------------------

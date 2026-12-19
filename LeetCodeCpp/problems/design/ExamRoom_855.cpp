@@ -2,6 +2,8 @@
 
 #include <iterator>
 
+using namespace std;
+
 bool ExamRoom_855::GapCompare::operator()(const Gap& a, const Gap& b) const
 {
     if (a.distance != b.distance) {

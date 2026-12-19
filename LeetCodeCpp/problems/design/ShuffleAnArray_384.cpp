@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <utility>
 
+using namespace std;
+
 /*
  * Shuffle an Array (LeetCode 384)
  *

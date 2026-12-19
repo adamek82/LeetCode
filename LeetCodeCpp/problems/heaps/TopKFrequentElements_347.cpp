@@ -1,6 +1,8 @@
 #include "TopKFrequentElements_347.h"
 #include <unordered_map>
 
+using namespace std;
+
 vector<int> TopKFrequentElements_347::topKFrequent(const vector<int>& nums, int k)
 {
     unordered_map<int,int> freq;

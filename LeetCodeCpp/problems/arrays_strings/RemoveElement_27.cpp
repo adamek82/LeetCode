@@ -1,5 +1,7 @@
 #include "RemoveElement_27.h"
 
+using namespace std;
+
 int RemoveElement_27::removeElement(vector<int>& nums, int val)
 {
     size_t write = 0;

@@ -1,5 +1,7 @@
 #include "BaseballGame_682.h"
 
+using namespace std;
+
 int BaseballGame_682::calPoints(vector<string>& operations)
 {
     vector<int> st;

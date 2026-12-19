@@ -2,6 +2,7 @@
 
 #include <initializer_list>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "tests/test_cases/TestCasesDesign.h"
@@ -378,7 +379,7 @@ bool shuffleAnArray_384_tests()
 
 namespace TestsDesign {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Core custom data structures and API-oriented implementations

@@ -188,7 +188,7 @@ bool permutationInString_567_tests()
 
 namespace TestsSlidingWindow {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Fixed-size windows with rolling updates

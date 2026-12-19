@@ -1,10 +1,8 @@
 #pragma once
 #include <vector>
 
-using namespace std;
-
 class KthLargestElementInArray_215 {
 public:
-     int findKthLargest_MaxHeap(vector<int>& nums, int k);
-     int findKthLargest_MinHeap(vector<int>& nums, int k);
+     int findKthLargest_MaxHeap(std::vector<int>& nums, int k);
+     int findKthLargest_MinHeap(std::vector<int>& nums, int k);
 };

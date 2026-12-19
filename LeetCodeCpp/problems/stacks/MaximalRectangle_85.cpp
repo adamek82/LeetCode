@@ -2,6 +2,8 @@
 #include <stack>
 #include <algorithm>
 
+using namespace std;
+
 /******************************************************************************
  *  Maximal Rectangle - LeetCode 85
  *

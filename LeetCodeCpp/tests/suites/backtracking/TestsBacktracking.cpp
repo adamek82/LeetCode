@@ -402,7 +402,7 @@ bool wordSearch_79_tests()
 
 namespace TestsBacktracking {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic subset/permutation generation

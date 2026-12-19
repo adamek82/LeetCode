@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "tests/test_cases/TestCasesTwoPointers.h"
@@ -348,7 +349,7 @@ bool trappingRainWater_42_tests()
 
 namespace TestsTwoPointers {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Opposite-end pointers for simple in-place processing

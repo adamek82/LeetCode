@@ -1,6 +1,8 @@
 #include "NumberOfEmployeesWhoMetTarget_2798.h"
 #include <algorithm>
 
+using namespace std;
+
 int NumberOfEmployeesWhoMetTarget_2798::
 numberOfEmployeesWhoMetTarget_CountingLoop(const vector<int>& hours, int target)
 {

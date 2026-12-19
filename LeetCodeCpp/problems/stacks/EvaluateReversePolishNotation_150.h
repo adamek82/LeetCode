@@ -2,12 +2,10 @@
 #include <vector>
 #include <string>
 
-using namespace std;
-
 class EvaluateReversePolishNotation_150 {
 public:
-    int evalRPN(vector<string>& tokens);
+    int evalRPN(std::vector<std::string>& tokens);
 private:
-    bool isOperator(const string& token);
-    int applyOperator(int a, int b, const string& op);
+    bool isOperator(const std::string& token);
+    int applyOperator(int a, int b, const std::string& op);
 };

@@ -1,5 +1,7 @@
 #include "SplitTheArray_3046.h"
 
+using namespace std;
+
 // Core observation:
 // Each value may appear at most twice. If any value appears 3+ times,
 // one of the halves would be forced to contain a duplicate of that value.

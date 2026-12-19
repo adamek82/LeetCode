@@ -1,5 +1,7 @@
 #include "ValidPalindrome_125.h"
 
+using namespace std;
+
 namespace {
 
 bool isAsciiAlphanumeric(char ch)

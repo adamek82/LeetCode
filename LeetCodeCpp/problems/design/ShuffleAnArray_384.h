@@ -1,9 +1,8 @@
 #pragma once
 
+#include <cstdint>
 #include <random>
 #include <vector>
-
-using namespace std;
 
 /*
  * LeetCode 384 (Shuffle an Array)
@@ -18,7 +17,7 @@ using namespace std;
  */
 class ShuffleAnArray_384 {
 public:
-    using Vec = vector<int>;
+    using Vec = std::vector<int>;
 
     virtual ~ShuffleAnArray_384() = default;
 
@@ -29,7 +28,7 @@ public:
 class ShuffleAnArray_384_FisherYates final : public ShuffleAnArray_384 {
 public:
     explicit ShuffleAnArray_384_FisherYates(const Vec& nums,
-                                           uint64_t seed = random_device{}());
+                                           std::uint64_t seed = std::random_device{}());
 
     Vec reset() override;
     Vec shuffle() override;
@@ -37,13 +36,13 @@ public:
 private:
     Vec original_;
     Vec current_;
-    mt19937_64 rng_;
+    std::mt19937_64 rng_;
 };
 
 class ShuffleAnArray_384_Wrong final : public ShuffleAnArray_384 {
 public:
     explicit ShuffleAnArray_384_Wrong(const Vec& nums,
-                                     uint64_t seed = random_device{}());
+                                     std::uint64_t seed = std::random_device{}());
 
     Vec reset() override;
     Vec shuffle() override;
@@ -51,5 +50,5 @@ public:
 private:
     Vec original_;
     Vec current_;
-    mt19937_64 rng_;
+    std::mt19937_64 rng_;
 };

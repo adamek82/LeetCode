@@ -1,5 +1,7 @@
 #include "MaximumSubarray_53.h"
 
+using namespace std;
+
 int MaximumSubarray_53::maxSubArray(const vector<int> &nums)
 {
     int cur  = nums[0];

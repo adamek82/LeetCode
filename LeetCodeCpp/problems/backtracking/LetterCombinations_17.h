@@ -3,20 +3,19 @@
 #include <string>
 #include <array>
 #include <string_view>
-using namespace std;
 
 class LetterCombinations_17 {
 public:
-    vector<string> letterCombinations(string digits);
+    std::vector<std::string> letterCombinations(std::string digits);
 
 private:
     // Keypad mapping indexed by digit - '0' (0/1 map to empty).
     // `inline` + `constexpr` keeps this a single definition across TUs (C++17+).
-    inline static constexpr array<string_view, 10> KEYS{
+    inline static constexpr std::array<std::string_view, 10> KEYS{
         "", "", "abc", "def", "ghi",
         "jkl", "mno", "pqrs", "tuv", "wxyz"
     };
 
-    static void dfs(const string& digits, int idx,
-                    string& path, vector<string>& out);
+    static void dfs(const std::string& digits, int idx,
+                    std::string& path, std::vector<std::string>& out);
 };

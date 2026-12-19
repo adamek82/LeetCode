@@ -1,11 +1,9 @@
 #pragma once
 #include <vector>
 
-using namespace std;
-
 class MaximalRectangle_85 {
 public:
-    int maximalRectangle(vector<vector<char>>& matrix);
+    int maximalRectangle(std::vector<std::vector<char>>& matrix);
 private:
-    int largestRectangleArea(const vector<int>& heights);
+    int largestRectangleArea(const std::vector<int>& heights);
 };

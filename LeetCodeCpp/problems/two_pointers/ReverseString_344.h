@@ -1,8 +1,7 @@
 #pragma once
 #include <vector>
-using namespace std;
 
 class ReverseString_344 {
 public:
-    void reverseString(vector<char>& s);
+    void reverseString(std::vector<char>& s);
 };

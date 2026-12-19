@@ -1,6 +1,8 @@
 #include "RotateImage_48.h"
 #include <algorithm>
 
+using namespace std;
+
 void RotateImage_48::rotateTransposeReverse(vector<vector<int>>& matrix)
 {
     const size_t n = matrix.size();

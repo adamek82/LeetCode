@@ -1,5 +1,7 @@
 #include "SearchInsertPosition_35.h"
 
+using namespace std;
+
 // Closed-interval binary search.
 // If target is not found, left ends at the correct insertion position.
 // See Docs/Algorithms/Binary_Search.md for invariants and correctness proof.

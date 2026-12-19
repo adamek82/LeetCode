@@ -2,6 +2,8 @@
 #include <unordered_map>
 #include <unordered_set>
 
+using namespace std;
+
 /*
  * 1207. Unique Number of Occurrences
  * ----------------------------------

@@ -1,5 +1,7 @@
 #include "ContainerWithMostWater_11.h"
 
+using namespace std;
+
 /*
  * Approach — two-pointer (shrinking window)
  * ----------------------------------------

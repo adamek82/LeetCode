@@ -8,8 +8,6 @@
 #include <utility>
 #include <vector>
 
-using namespace std;
-
 namespace TestUtils {
 
 /* ===========================================================
@@ -18,10 +16,10 @@ namespace TestUtils {
 
 /// Prints a 1D vector in bracketed form: [a,b,c]
 template <typename T>
-void printVec(const vector<T>& v, ostream& os = cout)
+void printVec(const std::vector<T>& v, std::ostream& os = std::cout)
 {
     os << '[';
-    for (size_t i = 0; i < v.size(); ++i) {
+    for (std::size_t i = 0; i < v.size(); ++i) {
         os << v[i];
         if (i + 1 < v.size()) os << ',';
     }
@@ -29,20 +27,20 @@ void printVec(const vector<T>& v, ostream& os = cout)
 }
 
 /// Prints a 1D vector<string> with quotes: ["a","b","c"]
-void printQuoted(const vector<string>& v,
-                 ostream& os = cout);
+void printQuoted(const std::vector<std::string>& v,
+                 std::ostream& os = std::cout);
 
 /// Prints a 2D vector<int> like: [[1,2],[3]]
-void printVVInt(const vector<vector<int>>& vv,
-                ostream& os = cout);
+void printVVInt(const std::vector<std::vector<int>>& vv,
+                std::ostream& os = std::cout);
 
 // Pretty-print vector<vector<string>> as [[...],[...]] to the provided stream.
-void printVVString(const vector<vector<string>>& vv,
-                   ostream& os = cout);
+void printVVString(const std::vector<std::vector<std::string>>& vv,
+                   std::ostream& os = std::cout);
 
 // --- print a 2D matrix with rows on separate lines ---
 template <typename T>
-inline void printMatrix(const vector<vector<T>>& m, ostream& os = cout)
+inline void printMatrix(const std::vector<std::vector<T>>& m, std::ostream& os = std::cout)
 {
     for (const auto& row : m) printVec(row, os);
 }
@@ -53,64 +51,64 @@ inline void printMatrix(const vector<vector<T>>& m, ostream& os = cout)
 
 /// Sort inner vectors ascending, then sort outer by (size, lexicographic).
 /// Use this when each inner vector is a *set/combination* (order inside shouldn't matter).
-vector<vector<int>>
-normalizeVV_SizeThenLex(vector<vector<int>> vv);
+std::vector<std::vector<int>>
+normalizeVV_SizeThenLex(std::vector<std::vector<int>> vv);
 
-vector<vector<string>>
-normalizeVVStr_SizeThenLex(vector<vector<string>> vv);
+std::vector<std::vector<std::string>>
+normalizeVVStr_SizeThenLex(std::vector<std::vector<std::string>> vv);
 
 /// Sort the outer list lexicographically; *do not* modify inner order.
 /// Use this for permutations: inner order matters, outer order does not.
-vector<vector<int>>
-normalizeVV_LexOnly(vector<vector<int>> vv);
+std::vector<std::vector<int>>
+normalizeVV_LexOnly(std::vector<std::vector<int>> vv);
 
 /// Sort a vector<string> lexicographically (order-insensitive string lists).
-vector<string>
-normalizeStrings(vector<string> v);
+std::vector<std::string>
+normalizeStrings(std::vector<std::string> v);
 
 /* ===========================================================
  * Equality helpers (with/without normalization)
  * =========================================================== */
 
-bool equalVecIntExact(const vector<int>& a, const vector<int>& b);
-bool equalStringsExact(const vector<string>& a,
-                       const vector<string>& b);
+bool equalVecIntExact(const std::vector<int>& a, const std::vector<int>& b);
+bool equalStringsExact(const std::vector<std::string>& a,
+                       const std::vector<std::string>& b);
 
-bool equalStringsAnyOrder(vector<string> a,
-                          vector<string> b);
+bool equalStringsAnyOrder(std::vector<std::string> a,
+                          std::vector<std::string> b);
 
-bool equalVVIntExact(const vector<vector<int>>& a,
-                     const vector<vector<int>>& b);
+bool equalVVIntExact(const std::vector<std::vector<int>>& a,
+                     const std::vector<std::vector<int>>& b);
 
-bool equalVVIntAnyOrder(vector<vector<int>> a,
-                        vector<vector<int>> b);
+bool equalVVIntAnyOrder(std::vector<std::vector<int>> a,
+                        std::vector<std::vector<int>> b);
 
-bool equalVVIntPermutations(vector<vector<int>> a,
-                            vector<vector<int>> b);
+bool equalVVIntPermutations(std::vector<std::vector<int>> a,
+                            std::vector<std::vector<int>> b);
 
 /// Compare doubles within epsilon.
 bool approxEqual(double a, double b, double eps = 1e-5);
 
 // Returns true if v[0] < v[1] < ... < v[n-1] (strictly increasing).
-bool isStrictlyIncreasing(const vector<int>& v);
+bool isStrictlyIncreasing(const std::vector<int>& v);
 
 // Returns true if `sub` is a subsequence of `full` (in-order, not necessarily contiguous).
-bool isSubsequence(const vector<int>& sub, const vector<int>& full);
+bool isSubsequence(const std::vector<int>& sub, const std::vector<int>& full);
 
 // Returns true if `sub` is a subsequence of `full` (in-order, not necessarily contiguous).
-bool isSubsequenceStr(const string& sub, const string& full);
+bool isSubsequenceStr(const std::string& sub, const std::string& full);
 
 /* ===========================================================
  * Assert & log shortcuts (print PASS/FAIL + diff on mismatch)
  * =========================================================== */
 
-bool assertApprox(const string& label,
+bool assertApprox(const std::string& label,
                   double expected, double got, double eps = 1e-5);
 
 // Compares only the first k elements of `vec` with `expected` and logs k.
-bool assertEqVIntPrefix(const string& label,
-                        const vector<int>& expected,
-                        const vector<int>& vec, int k);
+bool assertEqVIntPrefix(const std::string& label,
+                        const std::vector<int>& expected,
+                        const std::vector<int>& vec, int k);
 
 /* ===========================================================
  * Probability / statistics helpers
@@ -118,12 +116,12 @@ bool assertEqVIntPrefix(const string& label,
 
 // Returns true if `got` is a permutation of `expected` (multiset equality).
 // This is handy for problems where output order may vary but elements must match.
-bool isPermutationVecInt(const vector<int>& expected,
-                         const vector<int>& got);
+bool isPermutationVecInt(const std::vector<int>& expected,
+                         const std::vector<int>& got);
 
 // Pearson chi-square statistic for discrete categories with equal expectation.
 // X = sum_i (obs[i] - expectedEach)^2 / expectedEach
-double chiSquare(const vector<long long>& obs, double expectedEach);
+double chiSquare(const std::vector<long long>& obs, double expectedEach);
 
 /* ===========================================================
  * Generic assertion core & thin wrappers (inline)
@@ -131,19 +129,19 @@ double chiSquare(const vector<long long>& obs, double expectedEach);
 
 // Core comparator that normalizes and prints on failure.
 template <typename T, typename Normalizer, typename Printer>
-inline bool assertEqGeneric(const string& label,
+inline bool assertEqGeneric(const std::string& label,
                             T expected, T got,
                             Normalizer normalize,
                             Printer print)
 {
-    expected = normalize(move(expected));
-    got      = normalize(move(got));
+    expected = normalize(std::move(expected));
+    got      = normalize(std::move(got));
     const bool pass = (expected == got);
-    cout << label << ": " << (pass ? "PASS" : "FAIL") << '\n';
+    std::cout << label << ": " << (pass ? "PASS" : "FAIL") << '\n';
     if (!pass) {
-        cout << "  Expected: "; print(expected);
-        cout << "  Got: ";      print(got);
-        cout << '\n';
+        std::cout << "  Expected: "; print(expected);
+        std::cout << "  Got: ";      print(got);
+        std::cout << '\n';
     }
     return pass;
 }
@@ -161,12 +159,12 @@ struct PrintScalar {
     template <typename U>
     void operator()(const U& v) const
     {
-        cout << v;
+        std::cout << v;
     }
 };
 
 template <typename T>
-[[nodiscard]] inline bool assertEqScalar(const string& label,
+[[nodiscard]] inline bool assertEqScalar(const std::string& label,
                                          const T& expected,
                                          const T& got)
 {
@@ -175,19 +173,19 @@ template <typename T>
 
 // Printers adapted to existing helpers.
 struct PrintVecInt {
-    void operator()(const vector<int>& v) const
+    void operator()(const std::vector<int>& v) const
     {
         printVec(v);
     }
 };
 struct PrintVVInt {
-    void operator()(const vector<vector<int>>& vv) const
+    void operator()(const std::vector<std::vector<int>>& vv) const
     {
         printVVInt(vv);
     }
 };
 struct PrintQuotedStrings {
-    void operator()(const vector<string>& v) const
+    void operator()(const std::vector<std::string>& v) const
     {
         printQuoted(v);
     }
@@ -195,74 +193,74 @@ struct PrintQuotedStrings {
 
 // ----- Public API: thin wrappers kept as function names used in the runner -----
 
-inline bool assertEqVIntExact(const string& label,
-                              const vector<int>& expected,
-                              const vector<int>& got)
+inline bool assertEqVIntExact(const std::string& label,
+                              const std::vector<int>& expected,
+                              const std::vector<int>& got)
 {
     return assertEqGeneric(label, expected, got, NoNormalize{}, PrintVecInt{});
 }
 
-inline bool assertEqVVIntExact(const string& label,
-                               const vector<vector<int>>& expected,
-                               const vector<vector<int>>& got)
+inline bool assertEqVVIntExact(const std::string& label,
+                               const std::vector<std::vector<int>>& expected,
+                               const std::vector<std::vector<int>>& got)
 {
     return assertEqGeneric(label, expected, got, NoNormalize{}, PrintVVInt{});
 }
 
-inline bool assertEqVVIntAnyOrder(const string& label,
-                                  vector<vector<int>> expected,
-                                  vector<vector<int>> got)
+inline bool assertEqVVIntAnyOrder(const std::string& label,
+                                  std::vector<std::vector<int>> expected,
+                                  std::vector<std::vector<int>> got)
 {
-    return assertEqGeneric(label, move(expected), move(got),
+    return assertEqGeneric(label, std::move(expected), std::move(got),
                            normalizeVV_SizeThenLex, PrintVVInt{});
 }
 
-inline bool assertEqVVIntPermutations(const string& label,
-                                      vector<vector<int>> expected,
-                                      vector<vector<int>> got)
+inline bool assertEqVVIntPermutations(const std::string& label,
+                                      std::vector<std::vector<int>> expected,
+                                      std::vector<std::vector<int>> got)
 {
-    return assertEqGeneric(label, move(expected), move(got),
+    return assertEqGeneric(label, std::move(expected), std::move(got),
                            normalizeVV_LexOnly, PrintVVInt{});
 }
 
-inline bool assertEqStrings(const string& label,
-                            const vector<string>& expected,
-                            const vector<string>& got)
+inline bool assertEqStrings(const std::string& label,
+                            const std::vector<std::string>& expected,
+                            const std::vector<std::string>& got)
 {
     return assertEqGeneric(label, expected, got, NoNormalize{}, PrintQuotedStrings{});
 }
 
-inline bool assertEqStringsAnyOrder(const string& label,
-                                    vector<string> expected,
-                                    vector<string> got)
+inline bool assertEqStringsAnyOrder(const std::string& label,
+                                    std::vector<std::string> expected,
+                                    std::vector<std::string> got)
 {
-    return assertEqGeneric(label, move(expected), move(got),
+    return assertEqGeneric(label, std::move(expected), std::move(got),
                            normalizeStrings, PrintQuotedStrings{});
 }
 
 // Compare vector<vector<string>> ignoring order of groups and words within groups.
-inline bool assertEqVVStrAnyOrder(const string& label,
-                                  vector<vector<string>> expected,
-                                  vector<vector<string>> got)
+inline bool assertEqVVStrAnyOrder(const std::string& label,
+                                  std::vector<std::vector<std::string>> expected,
+                                  std::vector<std::vector<std::string>> got)
 {
-    expected = normalizeVVStr_SizeThenLex(move(expected));
-    got      = normalizeVVStr_SizeThenLex(move(got));
+    expected = normalizeVVStr_SizeThenLex(std::move(expected));
+    got      = normalizeVVStr_SizeThenLex(std::move(got));
 
     const bool pass = (expected == got);
-    cout << label << ": " << (pass ? "PASS" : "FAIL") << '\n';
+    std::cout << label << ": " << (pass ? "PASS" : "FAIL") << '\n';
     if (!pass) {
-        cout << "  Expected: "; printVVString(expected);
-        cout << "  Got: ";      printVVString(got);
-        cout << '\n';
+        std::cout << "  Expected: "; printVVString(expected);
+        std::cout << "  Got: ";      printVVString(got);
+        std::cout << '\n';
     }
     return pass;
 }
 
-bool assertMaxMin(const string& label,
-                  const function<string()>& getMax,
-                  const function<string()>& getMin,
-                  initializer_list<string> maxSet,
-                  initializer_list<string> minSet);
+bool assertMaxMin(const std::string& label,
+                  const std::function<std::string()>& getMax,
+                  const std::function<std::string()>& getMin,
+                  std::initializer_list<std::string> maxSet,
+                  std::initializer_list<std::string> minSet);
 
 
 // ----- Validators -----
@@ -276,9 +274,9 @@ bool assertMaxMin(const string& label,
  *   3) every point’s distance² is ≤ the k-th smallest distance²
  *      found in the entire input set.
  */
-bool isValidKClosestPoints(const vector<vector<int>>& input,
+bool isValidKClosestPoints(const std::vector<std::vector<int>>& input,
                            int k,
-                           const vector<vector<int>>& out);
+                           const std::vector<std::vector<int>>& out);
 
 /**
  * Validate that 'res' is a correct frequency-sort of 'orig':
@@ -286,12 +284,12 @@ bool isValidKClosestPoints(const vector<vector<int>>& input,
  * - Characters appear in contiguous runs (no splitting a char into multiple runs)
  * - Runs are ordered by non-increasing frequency
  */
-bool isValidFrequencySort(const string& orig, const string& res);
+bool isValidFrequencySort(const std::string& orig, const std::string& res);
 
 // Build a step label like: "<suite> X #Y op("arg")" or "<suite> X #Y op()"
-string makeStepLabel(const string& suite,
-                     size_t caseIdx,
-                     size_t stepIdx,
-                     const string& op,
-                     const optional<string>& arg = nullopt);
+std::string makeStepLabel(const std::string& suite,
+                     std::size_t caseIdx,
+                     std::size_t stepIdx,
+                     const std::string& op,
+                     const std::optional<std::string>& arg = std::nullopt);
 } // namespace TestUtils

@@ -1,5 +1,7 @@
 #include "GenerateParentheses_22.h"
 
+using namespace std;
+
 /*
  * LeetCode 22 — Generate Parentheses
  *

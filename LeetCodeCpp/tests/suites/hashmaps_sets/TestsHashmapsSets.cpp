@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <numeric>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "tests/test_cases/TestCasesHashmapsSets.h"
@@ -644,7 +645,7 @@ bool designHashMap_706_tests()
 
 namespace TestsHashmapsSets {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic membership checks with sets and simple lookups

@@ -1,5 +1,7 @@
 #include "Search2DMatrix_74.h"
 
+using namespace std;
+
 bool Search2DMatrix_74::searchMatrix(vector<vector<int>> &matrix, int target)
 {
     if (matrix.empty() || matrix[0].empty()) {

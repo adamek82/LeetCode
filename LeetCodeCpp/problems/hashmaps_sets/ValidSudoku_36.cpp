@@ -2,6 +2,8 @@
 
 #include <array>
 
+using namespace std;
+
 bool ValidSudoku_36::isValidSudoku(const vector<vector<char>>& board) const
 {
     constexpr size_t BOARD_SIZE = 9;

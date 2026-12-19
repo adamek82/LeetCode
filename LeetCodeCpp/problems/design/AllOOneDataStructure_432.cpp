@@ -1,5 +1,7 @@
 #include "AllOOneDataStructure_432.h"
 
+using namespace std;
+
 /*
  * 432. All O`one Data Structure
  * -----------------------------

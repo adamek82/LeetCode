@@ -2,8 +2,6 @@
 #include "GraphNode.h"
 #include <vector>
 
-using namespace std;
-
 namespace GraphUtils {
 
     /*
@@ -11,7 +9,7 @@ namespace GraphUtils {
      * For i in [1..adjList.size()], edges (i -> adjList[i-1][*]) are created.
      * Returns the node with value = 1 (entry point), or nullptr if adjList empty.
      */
-     GraphNode<int>* buildGraph(const vector<vector<int>>& adjList);
+     GraphNode<int>* buildGraph(const std::vector<std::vector<int>>& adjList);
 
     /*
      * Checks graph isomorphism by walking two graphs in lockstep starting

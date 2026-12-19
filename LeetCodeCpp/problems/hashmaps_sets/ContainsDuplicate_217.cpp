@@ -1,6 +1,8 @@
 #include "ContainsDuplicate_217.h"
 #include <unordered_set>
 
+using namespace std;
+
 bool ContainsDuplicate_217::containsDuplicate(const vector<int>& nums)
 {
     unordered_set<int> seen;

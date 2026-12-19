@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <utility>  // for std::move
 
+using namespace std;
+
 /*
  * Hash-map + sorting based grouping of anagrams.
  *

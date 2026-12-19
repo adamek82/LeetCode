@@ -2,9 +2,7 @@
 #include <string>
 #include <vector>
 
-using namespace std;
-
 class SummaryRanges_228 {
 public:
-    vector<string> summaryRanges(const vector<int>& nums);
+    std::vector<std::string> summaryRanges(const std::vector<int>& nums);
 };

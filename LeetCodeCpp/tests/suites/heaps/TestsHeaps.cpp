@@ -381,7 +381,7 @@ bool minHeap_tests()
 
 namespace TestsHeaps {
 
-std::vector<TestRegistry::Entry> getTests()
+vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic max-heap / min-heap simulation

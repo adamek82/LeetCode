@@ -2,6 +2,8 @@
 
 #include <stack>
 
+using namespace std;
+
 bool ValidParentheses_20::isValid(const string& s) const
 {
     stack<char> expectedClosings;
