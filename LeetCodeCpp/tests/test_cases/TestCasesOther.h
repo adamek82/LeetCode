@@ -5,6 +5,12 @@
 
 namespace TestCases {
 
+// 9. Palindrome Number
+struct PalindromeNumberTestCase {
+    int x;
+    bool expected;
+};
+
 // 277. Find the Celebrity
 struct FindCelebrityTestCase {
     std::vector<std::vector<int>> matrix;

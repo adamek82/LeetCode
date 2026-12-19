@@ -1,5 +1,6 @@
 #include "TestsOther.h"
 
+#include <climits>
 #include <string>
 #include <vector>
 
@@ -7,6 +8,7 @@
 #include "tests/framework/TestUtils.h"
 
 #include "problems/other/FindCelebrity_277.h"
+#include "problems/other/PalindromeNumber_9.h"
 #include "problems/other/ValidNumber_65.h"
 
 using namespace std;
@@ -16,6 +18,40 @@ using namespace TestUtils;
 namespace {
 
 /* Problems that do not fit cleanly into the main technique-based categories */
+
+bool palindromeNumber_9_tests()
+{
+    const vector<PalindromeNumberTestCase> testCases = {
+        // Problem statement examples
+        {121, true},
+        {-121, false},
+        {10, false},
+
+        {0, true},
+        {7, true},
+        {1221, true},
+        {1001, true},
+        {1231, false},
+        {2147447412, true}, // Largest palindrome within the 32-bit signed range
+        {INT_MIN, false},
+        {INT_MAX, false},
+    };
+
+    PalindromeNumber_9 solver;
+
+    for (size_t i = 0; i < testCases.size(); ++i) {
+        const auto& tc = testCases[i];
+
+        const bool got = solver.isPalindrome(tc.x);
+
+        const string label =
+            "Palindrome Number 9 Test " + to_string(i + 1) +
+            " (x=" + to_string(tc.x) + ")";
+        REQUIRE_ASSERT(assertEqScalar(label, tc.expected, got));
+    }
+
+    return true;
+}
 
 bool findCelebrity_277_tests()
 {
@@ -150,6 +186,7 @@ vector<TestRegistry::Entry> getTests()
 {
     return {
         // Problems that do not fit cleanly into the main technique-based categories
+        TEST(9,   "Palindrome Number",  palindromeNumber_9_tests),
         TEST(277, "Find the Celebrity", findCelebrity_277_tests),
         TEST(65,  "Valid Number",       validNumber_65_tests),
     };
