@@ -7,6 +7,7 @@
 #include "tests/test_cases/TestCasesOther.h"
 #include "tests/framework/TestUtils.h"
 
+#include "problems/other/AddTwoIntegers_2235.h"
 #include "problems/other/FindCelebrity_277.h"
 #include "problems/other/PalindromeNumber_9.h"
 #include "problems/other/ValidNumber_65.h"
@@ -18,6 +19,38 @@ using namespace TestUtils;
 namespace {
 
 /* Problems that do not fit cleanly into the main technique-based categories */
+
+bool addTwoIntegers_2235_tests()
+{
+    const vector<AddTwoIntegersTestCase> testCases = {
+        // Problem statement examples
+        {12, 5, 17},
+        {-10, 4, -6},
+
+        {0, 0, 0},
+        {0, 100, 100},
+        {-100, 0, -100},
+        {100, 100, 200},
+        {-100, -100, -200},
+        {100, -100, 0},
+        {-4, 10, 6},
+    };
+
+    AddTwoIntegers_2235 solver;
+
+    for (size_t i = 0; i < testCases.size(); ++i) {
+        const auto& tc = testCases[i];
+
+        const int got = solver.sum(tc.num1, tc.num2);
+
+        const string label =
+            "Add Two Integers 2235 Test " + to_string(i + 1) +
+            " (num1=" + to_string(tc.num1) + ", num2=" + to_string(tc.num2) + ")";
+        REQUIRE_ASSERT(assertEqScalar(label, tc.expected, got));
+    }
+
+    return true;
+}
 
 bool palindromeNumber_9_tests()
 {
@@ -186,6 +219,7 @@ vector<TestRegistry::Entry> getTests()
 {
     return {
         // Problems that do not fit cleanly into the main technique-based categories
+        TEST(2235, "Add Two Integers", addTwoIntegers_2235_tests),
         TEST(9,   "Palindrome Number",  palindromeNumber_9_tests),
         TEST(277, "Find the Celebrity", findCelebrity_277_tests),
         TEST(65,  "Valid Number",       validNumber_65_tests),

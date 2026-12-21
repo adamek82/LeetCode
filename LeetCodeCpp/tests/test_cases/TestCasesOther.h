@@ -5,6 +5,13 @@
 
 namespace TestCases {
 
+// 2235. Add Two Integers
+struct AddTwoIntegersTestCase {
+    int num1;
+    int num2;
+    int expected;
+};
+
 // 9. Palindrome Number
 struct PalindromeNumberTestCase {
     int x;
