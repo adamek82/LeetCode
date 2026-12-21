@@ -13,6 +13,7 @@
 #include "problems/arrays_strings/MergeStringsAlternately_1768.h"
 #include "problems/arrays_strings/FindClosestNumberToZero_2239.h"
 #include "problems/arrays_strings/ConcatenationOfArray_1929.h"
+#include "problems/arrays_strings/MaxConsecutiveOnes_485.h"
 
 #include "problems/arrays_strings/IsSubsequence_392.h"
 #include "problems/arrays_strings/LongestCommonPrefix_14.h"
@@ -26,6 +27,37 @@ using namespace TestUtils;
 namespace {
 
 /* Simple iteration, counting, and basic array/string traversal */
+
+bool maxConsecutiveOnes_485_tests()
+{
+    const vector<MaxConsecutiveOnesTestCase> testCases = {
+        // Problem statement examples
+        {{1, 1, 0, 1, 1, 1}, 3},
+        {{1, 0, 1, 1, 0, 1}, 2},
+
+        {{0}, 0},
+        {{1}, 1},
+        {{0, 0, 0}, 0},
+        {{1, 1, 1, 1}, 4},
+        {{1, 1, 1, 0, 1, 0}, 3},
+        {{0, 1, 1, 1, 0}, 3},
+        {{1, 0, 1, 0, 1}, 1},
+        {vector<int>(100000, 1), 100000},
+    };
+
+    MaxConsecutiveOnes_485 solver;
+
+    for (size_t i = 0; i < testCases.size(); ++i) {
+        const auto& tc = testCases[i];
+
+        const int got = solver.findMaxConsecutiveOnes(tc.nums);
+
+        const string label = "Max Consecutive Ones 485 Test " + to_string(i + 1);
+        REQUIRE_ASSERT(assertEqScalar(label, tc.expected, got));
+    }
+
+    return true;
+}
 
 bool fizzBuzz_412_tests()
 {
@@ -419,6 +451,7 @@ vector<TestRegistry::Entry> getTests()
 {
     return {
         // Simple iteration, counting, and basic array/string traversal
+        TEST(485,  "Max Consecutive Ones",                  maxConsecutiveOnes_485_tests),
         TEST(412,  "FizzBuzz",                              fizzBuzz_412_tests),
         TEST(2798, "Number of Employees Who Met the Target", numberOfEmployeesWhoMetTarget_2798_tests),
         TEST(1768, "Merge Strings Alternately",             mergeStringsAlternately_1768_tests),

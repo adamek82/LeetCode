@@ -6,6 +6,12 @@
 
 namespace TestCases {
 
+// 485. Max Consecutive Ones
+struct MaxConsecutiveOnesTestCase {
+    std::vector<int> nums;
+    int expected;
+};
+
 // 412. Fizz Buzz
 struct FizzBuzzTestCase {
     int n;
