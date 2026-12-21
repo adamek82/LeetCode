@@ -12,6 +12,7 @@
 #include "problems/arrays_strings/NumberOfEmployeesWhoMetTarget_2798.h"
 #include "problems/arrays_strings/MergeStringsAlternately_1768.h"
 #include "problems/arrays_strings/FindClosestNumberToZero_2239.h"
+#include "problems/arrays_strings/ConcatenationOfArray_1929.h"
 
 #include "problems/arrays_strings/IsSubsequence_392.h"
 #include "problems/arrays_strings/LongestCommonPrefix_14.h"
@@ -156,6 +157,34 @@ bool findClosestNumber_2239_tests()
 
         const string label = "Find Closest Number to Zero 2239 Test " + to_string(i + 1);
         REQUIRE_ASSERT(assertEqScalar(label, tests[i].expected, got));
+    }
+
+    return true;
+}
+
+bool concatenationOfArray_1929_tests()
+{
+    const vector<ConcatenationOfArrayTestCase> tests = {
+        {{1, 2, 1}, {1, 2, 1, 1, 2, 1}},
+        {{1, 3, 2, 1}, {1, 3, 2, 1, 1, 3, 2, 1}},
+        {{1}, {1, 1}},
+        {{1000}, {1000, 1000}},
+        {{1, 1000}, {1, 1000, 1, 1000}},
+        {{7, 7, 7}, {7, 7, 7, 7, 7, 7}},
+        {{5, 4, 3, 2, 1}, {5, 4, 3, 2, 1, 5, 4, 3, 2, 1}},
+        {vector<int>(1000, 1000), vector<int>(2000, 1000)}
+    };
+
+    const ConcatenationOfArray_1929 sol;
+
+    for (size_t i = 0; i < tests.size(); ++i) {
+        const auto& tc = tests[i];
+        const string base = "Concatenation of Array 1929 Test " + to_string(i + 1);
+
+        REQUIRE_ASSERT(assertEqVIntExact(
+            base + " [Insert]", tc.expected, sol.getConcatenation_Insert(tc.nums)));
+        REQUIRE_ASSERT(assertEqVIntExact(
+            base + " [Loops]", tc.expected, sol.getConcatenation_Loops(tc.nums)));
     }
 
     return true;
@@ -394,6 +423,7 @@ vector<TestRegistry::Entry> getTests()
         TEST(2798, "Number of Employees Who Met the Target", numberOfEmployeesWhoMetTarget_2798_tests),
         TEST(1768, "Merge Strings Alternately",             mergeStringsAlternately_1768_tests),
         TEST(2239, "Find Closest Number to Zero",           findClosestNumber_2239_tests),
+        TEST(1929, "Concatenation of Array",                concatenationOfArray_1929_tests),
 
         // Sequence comparison, prefix checks, and simple string parsing
         TEST(392,  "Is Subsequence",                        isSubsequence_392_tests),

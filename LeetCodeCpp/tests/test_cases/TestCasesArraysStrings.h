@@ -32,6 +32,12 @@ struct FindClosestNumberToZeroTestCase {
     int expected;
 };
 
+// 1929. Concatenation of Array
+struct ConcatenationOfArrayTestCase {
+    std::vector<int> nums;
+    std::vector<int> expected;
+};
+
 // 392. Is Subsequence
 struct IsSubsequence392TestCase {
     std::string s;
