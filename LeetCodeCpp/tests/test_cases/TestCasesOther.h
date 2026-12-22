@@ -18,6 +18,12 @@ struct PalindromeNumberTestCase {
     bool expected;
 };
 
+// 3360. Stone Removal Game
+struct StoneRemovalGameTestCase {
+    int n;
+    bool expected;
+};
+
 // 277. Find the Celebrity
 struct FindCelebrityTestCase {
     std::vector<std::vector<int>> matrix;

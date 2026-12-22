@@ -10,6 +10,7 @@
 #include "problems/other/AddTwoIntegers_2235.h"
 #include "problems/other/FindCelebrity_277.h"
 #include "problems/other/PalindromeNumber_9.h"
+#include "problems/other/StoneRemovalGame_3360.h"
 #include "problems/other/ValidNumber_65.h"
 
 using namespace std;
@@ -80,6 +81,46 @@ bool palindromeNumber_9_tests()
         const string label =
             "Palindrome Number 9 Test " + to_string(i + 1) +
             " (x=" + to_string(tc.x) + ")";
+        REQUIRE_ASSERT(assertEqScalar(label, tc.expected, got));
+    }
+
+    return true;
+}
+
+bool stoneRemovalGame_3360_tests()
+{
+    const vector<StoneRemovalGameTestCase> testCases = {
+        // Problem statement examples
+        {12, true},
+        {1, false},
+
+        // Immediately before and at each move threshold
+        {9, false},
+        {10, true},
+        {18, true},
+        {19, false},
+        {26, false},
+        {27, true},
+        {33, true},
+        {34, false},
+        {39, false},
+        {40, true},
+        {44, true},
+        {45, false},
+        {48, false},
+        {49, true},
+        {50, true},
+    };
+
+    StoneRemovalGame_3360 solver;
+
+    for (size_t i = 0; i < testCases.size(); ++i) {
+        const auto& tc = testCases[i];
+        const bool got = solver.canAliceWin(tc.n);
+
+        const string label =
+            "Stone Removal Game 3360 Test " + to_string(i + 1) +
+            " (n=" + to_string(tc.n) + ")";
         REQUIRE_ASSERT(assertEqScalar(label, tc.expected, got));
     }
 
@@ -221,6 +262,7 @@ vector<TestRegistry::Entry> getTests()
         // Problems that do not fit cleanly into the main technique-based categories
         TEST(2235, "Add Two Integers", addTwoIntegers_2235_tests),
         TEST(9,   "Palindrome Number",  palindromeNumber_9_tests),
+        TEST(3360, "Stone Removal Game", stoneRemovalGame_3360_tests),
         TEST(277, "Find the Celebrity", findCelebrity_277_tests),
         TEST(65,  "Valid Number",       validNumber_65_tests),
     };
