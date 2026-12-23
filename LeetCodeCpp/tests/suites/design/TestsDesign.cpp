@@ -10,6 +10,7 @@
 
 #include "problems/design/AllOOneDataStructure_432.h"
 #include "problems/design/ExamRoom_855.h"
+#include "problems/design/LoggerRateLimiter_359.h"
 #include "problems/design/ShuffleAnArray_384.h"
 
 using namespace std;
@@ -17,6 +18,96 @@ using namespace TestCases;
 using namespace TestUtils;
 
 namespace {
+
+bool loggerRateLimiter_359_tests()
+{
+    const vector<LoggerRateLimiterTestCase> testCases = {
+        // Exact sequence from the statement
+        {
+            {"Logger", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage",
+             "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage"},
+            {{}, {1, "foo"}, {2, "bar"}, {3, "foo"}, {8, "bar"}, {10, "foo"}, {11, "foo"}},
+            {nullopt, true, true, false, false, false, true},
+        },
+        // Timestamp zero and the exact ten-second boundary
+        {
+            {"Logger", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage"},
+            {{}, {0, "a"}, {9, "a"}, {10, "a"}},
+            {nullopt, true, false, true},
+        },
+        // Independent messages arriving at the same timestamp
+        {
+            {"Logger", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage"},
+            {{}, {0, "foo"}, {0, "bar"}, {0, "foo"}, {0, "bar"}},
+            {nullopt, true, true, false, false},
+        },
+        // Rejected messages do not postpone the next allowed print
+        {
+            {"Logger", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage"},
+            {{}, {5, "a"}, {6, "a"}, {14, "a"}, {15, "a"}},
+            {nullopt, true, false, false, true},
+        },
+        // Each accepted print starts a new ten-second interval
+        {
+            {"Logger", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage",
+             "shouldPrintMessage", "shouldPrintMessage"},
+            {{}, {1, "a"}, {11, "a"}, {11, "a"}, {20, "a"}, {21, "a"}},
+            {nullopt, true, true, false, false, true},
+        },
+        // Long gaps and independent message histories
+        {
+            {"Logger", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage"},
+            {{}, {1, "foo"}, {100, "foo"}, {100, "bar"}, {110, "foo"}},
+            {nullopt, true, true, true, true},
+        },
+        // Upper timestamp bound
+        {
+            {"Logger", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage"},
+            {{}, {999999990, "a"}, {999999999, "a"}, {1000000000, "a"}},
+            {nullopt, true, false, true},
+        },
+        // Messages are compared in full and are case-sensitive
+        {
+            {"Logger", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage", "shouldPrintMessage"},
+            {{}, {0, "foo"}, {0, "Foo"}, {0, string(30, 'a')}, {0, string(30, 'a')}},
+            {nullopt, true, true, true, false},
+        },
+    };
+
+    for (size_t caseIdx = 0; caseIdx < testCases.size(); ++caseIdx) {
+        const auto& tc = testCases[caseIdx];
+        const string base = "Logger Rate Limiter 359 Test " + to_string(caseIdx + 1);
+
+        REQUIRE_ASSERT(assertEqScalar(base + " [ops/args size]", tc.operations.size(), tc.arguments.size()));
+        REQUIRE_ASSERT(assertEqScalar(base + " [ops/expected size]", tc.operations.size(), tc.expected.size()));
+
+        optional<LoggerRateLimiter_359> logger;
+
+        for (size_t stepIdx = 0; stepIdx < tc.operations.size(); ++stepIdx) {
+            const string& op = tc.operations[stepIdx];
+            const auto& args = tc.arguments[stepIdx];
+            const auto& expected = tc.expected[stepIdx];
+            const string label = makeStepLabel("Logger Rate Limiter 359 Test", caseIdx, stepIdx, op, nullopt);
+
+            if (op == "Logger") {
+                REQUIRE_ASSERT(assertEqScalar(label + " [args size]", size_t{0}, args.size()));
+                REQUIRE_ASSERT(assertEqScalar(label + " [expected void]", false, expected.has_value()));
+                logger.emplace();
+            } else if (op == "shouldPrintMessage") {
+                REQUIRE_ASSERT(assertEqScalar(label + " [args size]", size_t{2}, args.size()));
+                REQUIRE_ASSERT(assertEqScalar(label + " [initialized]", true, logger.has_value()));
+                REQUIRE_ASSERT(assertEqScalar(label + " [has expected]", true, expected.has_value()));
+
+                const bool got = logger->shouldPrintMessage(get<int>(args[0]), get<string>(args[1]));
+                REQUIRE_ASSERT(assertEqScalar(label, expected.value(), got));
+            } else {
+                REQUIRE_ASSERT(assertEqScalar(label + " [known operation]", true, false));
+            }
+        }
+    }
+
+    return true;
+}
 
 bool allOOneDataStructure_432_tests()
 {
@@ -383,6 +474,7 @@ vector<TestRegistry::Entry> getTests()
 {
     return {
         // Core custom data structures and API-oriented implementations
+        TEST(359, "Logger Rate Limiter",      loggerRateLimiter_359_tests),
         TEST(432, "All O`one Data Structure", allOOneDataStructure_432_tests),
         TEST(855, "Exam Room",                examRoom_855_tests),
 
