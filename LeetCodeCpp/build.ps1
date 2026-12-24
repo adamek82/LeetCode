@@ -359,7 +359,7 @@ function Get-TranslationUnitOutputs {
     }
 }
 
-function Ensure-ParentDirectory {
+function Initialize-ParentDirectory {
     param([string]$Path)
 
     $parent = Split-Path -Parent $Path
@@ -436,7 +436,7 @@ if ($needCompileDb) {
 
         $objFile = $outputs.ObjFile
 
-        Ensure-ParentDirectory -Path $objFile
+        Initialize-ParentDirectory -Path $objFile
 
         $cmdParts = @(
             ('"{0}"' -f $clPath)
@@ -540,9 +540,9 @@ foreach ($file in $cppFiles) {
     $depFile  = $outputs.DepFile
     $failFile = $outputs.FailFile
 
-    Ensure-ParentDirectory -Path $objFile
-    Ensure-ParentDirectory -Path $depFile
-    Ensure-ParentDirectory -Path $failFile
+    Initialize-ParentDirectory -Path $objFile
+    Initialize-ParentDirectory -Path $depFile
+    Initialize-ParentDirectory -Path $failFile
 
     if (Test-NeedsRebuild -CppFile $file -ObjFile $objFile -DepFile $depFile) {
 
