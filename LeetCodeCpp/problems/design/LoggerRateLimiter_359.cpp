@@ -15,3 +15,18 @@ bool LoggerRateLimiter_359::shouldPrintMessage(int timestamp, string message)
 
     return false;
 }
+
+bool LoggerRateLimiter_359_SlidingWindow::shouldPrintMessage(int timestamp, string message)
+{
+    while (!printed.empty() && timestamp - printed.front().first >= 10) {
+        active.erase(printed.front().second);
+        printed.pop();
+    }
+
+    if (!active.insert(message).second) {
+        return false;
+    }
+
+    printed.emplace(timestamp, move(message));
+    return true;
+}
