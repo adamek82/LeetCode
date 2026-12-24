@@ -247,6 +247,7 @@ $compilerPdb = Join-Path $ConfigBuildDir "vc_compile.pdb"
 $commonFlags = @(
     # Use /std:c++latest to pick up the newest language mode supported by the installed MSVC.
     '/std:c++latest',
+    '/utf-8',
     '/EHsc',
     '/nologo',
     '/FS',
@@ -488,6 +489,8 @@ function Test-NeedsRebuild {
     if (!(Test-Path $ObjFile)) { return $true }
 
     $objTime = (Get-Item $ObjFile).LastWriteTime
+    # Changes to compiler options must invalidate cached object files.
+    if ((Get-Item -LiteralPath $PSCommandPath).LastWriteTime -gt $objTime) { return $true }
     if ($CppFile.LastWriteTime -gt $objTime) { return $true }
 
     # If we don't have deps yet, do one compile to generate them.

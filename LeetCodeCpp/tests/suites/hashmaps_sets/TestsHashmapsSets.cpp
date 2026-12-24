@@ -172,18 +172,19 @@ bool validAnagram_242_tests()
 
 bool validAnagram_242_unicode_tests()
 {
-    // Universal character names keep literals independent of the source file encoding.
     const vector<ValidAnagramUnicodeTestCase> testCases = {
-        {U"\u017C\u00F3\u0142\u0107", U"\u0107\u0142\u00F3\u017C", true},
-        {U"\u732B\u72AC", U"\u72AC\u732B", true},
-        {U"\U0001F600abc", U"c\U0001F600ba", true},
+        {U"żółć", U"ćłóż", true},
+        {U"猫犬", U"犬猫", true},
+        {U"😀abc", U"c😀ba", true},
         {U"", U"", true},
-        {U"\U0001F600\U0001F600\u732B", U"\u732B\U0001F600\U0001F600", true},
-        {U"\u732B\u732B\u72AC", U"\u732B\u72AC\u72AC", false},
-        {U"\U0001F600", U"\U0001F603", false},
-        {U"\u732B", U"\u732B\u72AC", false},
-        {U"\u00E9", U"e\u0301", false},
-        {U"\u00C9", U"\u00E9", false}
+        {U"😀😀猫", U"猫😀😀", true},
+        {U"猫猫犬", U"猫犬犬", false},
+        {U"😀", U"😃", false},
+        {U"猫", U"猫犬", false},
+        {U"é", U"e\u0301", false},
+        {U"É", U"é", false},
+        // Equal UTF-8 byte frequencies do not imply equal code point frequencies.
+        {U"ąń", U"ĄŅ", false}
     };
 
     ValidAnagram_242 sol;
