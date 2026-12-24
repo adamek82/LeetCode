@@ -33,6 +33,12 @@ struct ValidAnagramTestCase {
     bool expected;
 };
 
+struct ValidAnagramUnicodeTestCase {
+    std::u32string s;
+    std::u32string t;
+    bool expected;
+};
+
 // 1189. Maximum Number of Balloons
 struct MaximumNumberOfBalloonsTestCase {
     std::string text;

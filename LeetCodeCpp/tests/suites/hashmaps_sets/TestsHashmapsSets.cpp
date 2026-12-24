@@ -170,6 +170,34 @@ bool validAnagram_242_tests()
     return true;
 }
 
+bool validAnagram_242_unicode_tests()
+{
+    // Universal character names keep literals independent of the source file encoding.
+    const vector<ValidAnagramUnicodeTestCase> testCases = {
+        {U"\u017C\u00F3\u0142\u0107", U"\u0107\u0142\u00F3\u017C", true},
+        {U"\u732B\u72AC", U"\u72AC\u732B", true},
+        {U"\U0001F600abc", U"c\U0001F600ba", true},
+        {U"", U"", true},
+        {U"\U0001F600\U0001F600\u732B", U"\u732B\U0001F600\U0001F600", true},
+        {U"\u732B\u732B\u72AC", U"\u732B\u72AC\u72AC", false},
+        {U"\U0001F600", U"\U0001F603", false},
+        {U"\u732B", U"\u732B\u72AC", false},
+        {U"\u00E9", U"e\u0301", false},
+        {U"\u00C9", U"\u00E9", false}
+    };
+
+    ValidAnagram_242 sol;
+
+    for (size_t i = 0; i < testCases.size(); ++i) {
+        const bool got = sol.isAnagram(testCases[i].s, testCases[i].t);
+
+        const string label = "Valid Anagram 242 Unicode Test " + to_string(i + 1);
+        REQUIRE_ASSERT(assertEqScalar(label, testCases[i].expected, got));
+    }
+
+    return true;
+}
+
 bool maximumNumberOfBalloons_1189_tests()
 {
     vector<MaximumNumberOfBalloonsTestCase> cases = {
@@ -660,6 +688,7 @@ vector<TestRegistry::Entry> getTests()
         // Frequency counting on characters and values
         TEST(383,  "Ransom Note",                          ransomNote_383_tests),
         TEST(242,  "Valid Anagram",                        validAnagram_242_tests),
+        TEST(242,  "Valid Anagram (Unicode follow-up)",    validAnagram_242_unicode_tests),
         TEST(1189, "Maximum Number of Balloons",           maximumNumberOfBalloons_1189_tests),
         TEST(1207, "Unique Number of Occurrences",         uniqueNumberOfOccurrences_1207_tests),
         TEST(169,  "Majority Element",                     majorityElement_169_tests),
