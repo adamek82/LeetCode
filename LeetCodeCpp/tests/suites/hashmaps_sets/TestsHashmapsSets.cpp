@@ -147,6 +147,11 @@ bool validAnagram_242_tests()
         {"anagram", "nagaram", true},
         {"rat", "car", false},
 
+        {"", "", true},
+        {"a", "aa", false},
+        {"aab", "abb", false},
+        {"ab", "aa", false},
+
         // Additional complex test cases
         {"abcdefg", "gfedcba", true}, // Reverse order, still an anagram
         {"aabbcc", "abcabc", true},   // Same frequency, different order

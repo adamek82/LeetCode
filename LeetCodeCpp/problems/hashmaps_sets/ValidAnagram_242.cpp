@@ -16,11 +16,7 @@ bool ValidAnagram_242::isAnagram(string s, string t)
     }
 
     for (char c : t) {
-        count[c - 'a']--;
-    }
-
-    for (int freq : count) {
-        if (freq != 0) {
+        if (--count[c - 'a'] < 0) {
             return false;
         }
     }
