@@ -6,7 +6,7 @@ using namespace std;
 
 int FirstUniqueCharacterInAString_387::firstUniqChar(const string& s)
 {
-    array<int, 26> count{};
+    array<int, 26> count{}; // {} is required to zero-initialize all counters.
 
     for (const char c : s)
         ++count[c - 'a'];
