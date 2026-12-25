@@ -10,6 +10,12 @@
 
 namespace TestCases {
 
+// 1791. Find Center of Star Graph
+struct FindCenterOfStarGraphTestCase {
+    Edges edges;
+    int expected;
+};
+
 // 1971. Find if Path Exists in Graph
 struct FindIfPathExistsInGraphTestCase {
     int n;

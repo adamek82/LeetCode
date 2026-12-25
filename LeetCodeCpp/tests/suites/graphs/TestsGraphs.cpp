@@ -10,6 +10,7 @@
 #include "tests/test_cases/TestCasesGraphs.h"
 #include "tests/framework/TestUtils.h"
 
+#include "problems/graphs/FindCenterOfStarGraph_1791.h"
 #include "problems/graphs/FindIfPathExistsInGraph_1971.h"
 #include "problems/graphs/CountCompleteComponents_2685.h"
 #include "problems/graphs/NumberOfIslands_200.h"
@@ -51,6 +52,28 @@ using namespace TestUtils;
 namespace {
 
 /* Basic graph / grid traversal for reachability and connected components */
+
+bool findCenterOfStarGraph_1791_tests()
+{
+    const vector<FindCenterOfStarGraphTestCase> testCases = {
+        {{{1, 2}, {2, 3}, {4, 2}}, 2},
+        {{{1, 2}, {5, 1}, {1, 3}, {1, 4}}, 1},
+        // All four edge orientations for the smallest star.
+        {{{3, 1}, {3, 2}}, 3},
+        {{{3, 1}, {2, 3}}, 3},
+        {{{1, 3}, {3, 2}}, 3},
+        {{{1, 3}, {2, 3}}, 3},
+    };
+
+    FindCenterOfStarGraph_1791 solution;
+    for (size_t i = 0; i < testCases.size(); ++i) {
+        const auto& tc = testCases[i];
+        const string label = "Find Center of Star Graph " + to_string(i + 1);
+        REQUIRE_ASSERT(assertEqScalar(label, tc.expected, solution.findCenter(tc.edges)));
+    }
+
+    return true;
+}
 
 bool findIfPathExistsInGraph_1971_tests()
 {
@@ -1318,6 +1341,7 @@ vector<TestRegistry::Entry> getTests()
 {
     return {
         // Basic graph / grid traversal for reachability and connected components
+        TEST(1791, "Find Center of Star Graph",                   findCenterOfStarGraph_1791_tests),
         TEST(1971, "Find if Path Exists in Graph",                findIfPathExistsInGraph_1971_tests),
         TEST(2685, "Count the Number of Complete Components",     countCompleteComponents_2685_tests),
         TEST(200,  "Number of Islands",                           numIslands_200_tests),
