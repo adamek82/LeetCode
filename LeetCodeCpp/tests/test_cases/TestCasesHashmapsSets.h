@@ -26,6 +26,12 @@ struct RansomNoteTestCase {
     bool expected;
 };
 
+// 387. First Unique Character in a String
+struct FirstUniqueCharacterInAStringTestCase {
+    std::string s;
+    int expected;
+};
+
 // 242. Valid Anagram
 struct ValidAnagramTestCase {
     std::string s;

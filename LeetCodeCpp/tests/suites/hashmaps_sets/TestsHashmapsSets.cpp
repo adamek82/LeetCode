@@ -13,6 +13,7 @@
 #include "problems/hashmaps_sets/ContainsDuplicate_217.h"
 
 #include "problems/hashmaps_sets/RansomNote_383.h"
+#include "problems/hashmaps_sets/FirstUniqueCharacterInAString_387.h"
 #include "problems/hashmaps_sets/ValidAnagram_242.h"
 #include "problems/hashmaps_sets/MaximumNumberOfBalloons_1189.h"
 #include "problems/hashmaps_sets/UniqueNumberOfOccurrences_1207.h"
@@ -134,6 +135,35 @@ bool ransomNote_383_tests()
         bool got = sol.canConstruct(testCases[i].ransomNote, testCases[i].magazine);
 
         const string label = "Ransom Note 383 Test " + to_string(i + 1);
+        REQUIRE_ASSERT(assertEqScalar(label, testCases[i].expected, got));
+    }
+
+    return true;
+}
+
+bool firstUniqueCharacterInAString_387_tests()
+{
+    const vector<FirstUniqueCharacterInAStringTestCase> testCases = {
+        // Examples from the problem statement
+        {"leetcode", 0},
+        {"loveleetcode", 2},
+        {"aabb", -1},
+
+        {"z", 0},
+        {"aazbb", 2},
+        {"zzbaac", 2}, // Return the first unique character in input order.
+        {"abacbd", 3}, // Repeated characters need not be adjacent.
+        {"abcdefghijklmnopqrstuvwxyz", 0},
+        {string(100'000, 'a'), -1},
+        {string(99'999, 'a') + "z", 99'999}
+    };
+
+    FirstUniqueCharacterInAString_387 sol;
+
+    for (size_t i = 0; i < testCases.size(); ++i) {
+        const int got = sol.firstUniqChar(testCases[i].s);
+
+        const string label = "First Unique Character in a String 387 Test " + to_string(i + 1);
         REQUIRE_ASSERT(assertEqScalar(label, testCases[i].expected, got));
     }
 
@@ -688,6 +718,7 @@ vector<TestRegistry::Entry> getTests()
 
         // Frequency counting on characters and values
         TEST(383,  "Ransom Note",                          ransomNote_383_tests),
+        TEST(387,  "First Unique Character in a String",   firstUniqueCharacterInAString_387_tests),
         TEST(242,  "Valid Anagram",                        validAnagram_242_tests),
         TEST(242,  "Valid Anagram (Unicode follow-up)",    validAnagram_242_unicode_tests),
         TEST(1189, "Maximum Number of Balloons",           maximumNumberOfBalloons_1189_tests),
