@@ -6,16 +6,14 @@ using namespace std;
 
 double MaximumAverageSubarrayI_643::findMaxAverage(const vector<int>& nums, int k)
 {
-    const size_t windowSize = static_cast<size_t>(k);
-    long long windowSum = 0;
-    for (size_t i = 0; i < windowSize; ++i) {
+    int windowSum = 0;
+    for (int i = 0; i < k; ++i) {
         windowSum += nums[i];
     }
 
-    long long maxSum = windowSum;
-    for (size_t i = windowSize; i < nums.size(); ++i) {
-        windowSum -= nums[i - windowSize];
-        windowSum += nums[i];
+    int maxSum = windowSum;
+    for (int i = k; i < ssize(nums); ++i) {
+        windowSum += nums[i] - nums[i - k];
         maxSum = max(maxSum, windowSum);
     }
 
