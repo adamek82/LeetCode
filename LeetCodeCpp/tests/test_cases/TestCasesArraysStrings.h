@@ -44,6 +44,12 @@ struct ConcatenationOfArrayTestCase {
     std::vector<int> expected;
 };
 
+// 1480. Running Sum of 1d Array
+struct RunningSumOf1dArrayTestCase {
+    std::vector<int> nums;
+    std::vector<int> expected;
+};
+
 // 392. Is Subsequence
 struct IsSubsequence392TestCase {
     std::string s;

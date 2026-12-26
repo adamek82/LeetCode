@@ -1,6 +1,7 @@
 #include "TestsBasicArraysStrings.h"
 
 #include <climits>
+#include <iterator>
 #include <string>
 #include <utility>
 #include <vector>
@@ -13,6 +14,7 @@
 #include "problems/arrays_strings/MergeStringsAlternately_1768.h"
 #include "problems/arrays_strings/FindClosestNumberToZero_2239.h"
 #include "problems/arrays_strings/ConcatenationOfArray_1929.h"
+#include "problems/arrays_strings/RunningSumOf1dArray_1480.h"
 #include "problems/arrays_strings/MaxConsecutiveOnes_485.h"
 
 #include "problems/arrays_strings/IsSubsequence_392.h"
@@ -217,6 +219,44 @@ bool concatenationOfArray_1929_tests()
             base + " [Insert]", tc.expected, sol.getConcatenation_Insert(tc.nums)));
         REQUIRE_ASSERT(assertEqVIntExact(
             base + " [Loops]", tc.expected, sol.getConcatenation_Loops(tc.nums)));
+    }
+
+    return true;
+}
+
+bool runningSumOf1dArray_1480_tests()
+{
+    vector<RunningSumOf1dArrayTestCase> testCases = {
+        // Problem statement examples
+        {{1, 2, 3, 4}, {1, 3, 6, 10}},
+        {{1, 1, 1, 1, 1}, {1, 2, 3, 4, 5}},
+        {{3, 1, 2, 10, 1}, {3, 4, 6, 16, 17}},
+
+        {{-7}, {-7}},
+        {{0, 0, 0}, {0, 0, 0}},
+        {{-1, -2, -3, -4}, {-1, -3, -6, -10}},
+        {{2, -5, 0, 4, -1}, {2, -3, -3, 1, 0}},
+        {{1'000'000, -1'000'000, 1'000'000}, {1'000'000, 0, 1'000'000}}
+    };
+
+    // Maximum length with the largest positive and negative prefix sums.
+    for (const int value : {1'000'000, -1'000'000}) {
+        vector<int> expected(1000);
+        for (int i = 0; i < ssize(expected); ++i)
+            expected[i] = (i + 1) * value;
+
+        testCases.push_back({vector<int>(1000, value), move(expected)});
+    }
+
+    RunningSumOf1dArray_1480 sol;
+
+    for (int i = 0; i < ssize(testCases); ++i) {
+        const auto& tc = testCases[i];
+        auto nums = tc.nums;
+        const auto got = sol.runningSum(nums);
+
+        const string label = "Running Sum of 1d Array 1480 Test " + to_string(i + 1);
+        REQUIRE_ASSERT(assertEqVIntExact(label, tc.expected, got));
     }
 
     return true;
@@ -457,6 +497,7 @@ vector<TestRegistry::Entry> getTests()
         TEST(1768, "Merge Strings Alternately",             mergeStringsAlternately_1768_tests),
         TEST(2239, "Find Closest Number to Zero",           findClosestNumber_2239_tests),
         TEST(1929, "Concatenation of Array",                concatenationOfArray_1929_tests),
+        TEST(1480, "Running Sum of 1d Array",               runningSumOf1dArray_1480_tests),
 
         // Sequence comparison, prefix checks, and simple string parsing
         TEST(392,  "Is Subsequence",                        isSubsequence_392_tests),
