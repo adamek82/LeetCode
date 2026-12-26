@@ -1,5 +1,4 @@
 #include "RunningSumOf1dArray_1480.h"
-#include <iterator>
 
 using namespace std;
 
