@@ -4,13 +4,13 @@ using namespace std;
 
 // Classic closed-interval binary search.
 // See Docs/Algorithms/Binary_Search.md for invariants and correctness proof.
-int BinarySearch_704::search(vector<int> &nums, int target)
+int BinarySearch_704::search(const vector<int> &nums, int target)
 {
     int left = 0;
-    int right = static_cast<int>(nums.size()) - 1; // Empty vector gives right == -1.
+    int right = static_cast<int>(nums.size()) - 1;
 
     while (left <= right) {
-        int mid = left + (right - left) / 2;
+        const int mid = left + (right - left) / 2;
 
         if (nums[mid] == target) {
             return mid;
