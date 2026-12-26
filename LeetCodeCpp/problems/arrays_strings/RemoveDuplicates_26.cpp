@@ -1,4 +1,5 @@
 #include "RemoveDuplicates_26.h"
+#include <iterator>
 
 using namespace std;
 
@@ -8,13 +9,13 @@ int RemoveDuplicates_26::removeDuplicates(vector<int>& nums)
         return 0;
     }
 
-    size_t write = 1;
+    int write = 1;
 
-    for (size_t read = 1; read < nums.size(); ++read) {
+    for (int read = 1; read < ssize(nums); ++read) {
         if (nums[read] != nums[write - 1]) {
             nums[write++] = nums[read];
         }
     }
 
-    return static_cast<int>(write);
+    return write;
 }
