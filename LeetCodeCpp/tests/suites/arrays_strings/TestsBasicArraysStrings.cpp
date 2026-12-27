@@ -19,6 +19,7 @@
 
 #include "problems/arrays_strings/IsSubsequence_392.h"
 #include "problems/arrays_strings/LongestCommonPrefix_14.h"
+#include "problems/arrays_strings/FindTheIndexOfTheFirstOccurrenceInAString_28.h"
 #include "problems/arrays_strings/SummaryRanges_228.h"
 #include "problems/arrays_strings/RomanToInteger_13.h"
 
@@ -373,6 +374,36 @@ bool longestCommonPrefix_14_tests()
     return true;
 }
 
+bool findTheIndexOfTheFirstOccurrenceInAString_28_tests()
+{
+    const vector<FindTheIndexOfTheFirstOccurrenceInAStringTestCase> testCases = {
+        // Problem statement examples
+        {"sadbutsad", "sad", 0},
+        {"leetcode", "leeto", -1},
+
+        {"a", "a", 0},
+        {"a", "b", -1},
+        {"abc", "abcd", -1},
+        {"abc", "abc", 0},
+        {"mississippi", "issip", 4},
+        {"abababac", "ababac", 2}, // Overlapping partial matches.
+        {string(9'999, 'a') + "b", "ab", 9'998}, // Last possible start index.
+        {string(10'000, 'a'), string(4'999, 'a') + "b", -1}
+    };
+
+    FindTheIndexOfTheFirstOccurrenceInAString_28 sol;
+
+    for (int i = 0; i < ssize(testCases); ++i) {
+        const auto& tc = testCases[i];
+        const int got = sol.strStr(tc.haystack, tc.needle);
+
+        const string label = "Find the Index of the First Occurrence in a String 28 Test " + to_string(i + 1);
+        REQUIRE_ASSERT(assertEqScalar(label, tc.expected, got));
+    }
+
+    return true;
+}
+
 bool summaryRanges_228_tests()
 {
     vector<SummaryRangesTestCase> tests = {
@@ -502,6 +533,7 @@ vector<TestRegistry::Entry> getTests()
         // Sequence comparison, prefix checks, and simple string parsing
         TEST(392,  "Is Subsequence",                        isSubsequence_392_tests),
         TEST(14,   "Longest Common Prefix",                 longestCommonPrefix_14_tests),
+        TEST(28,   "Find the Index of the First Occurrence in a String", findTheIndexOfTheFirstOccurrenceInAString_28_tests),
         TEST(228,  "Summary Ranges",                        summaryRanges_228_tests),
         TEST(13,   "Roman to Integer",                      romanToInteger_13_tests),
 

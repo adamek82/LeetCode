@@ -63,6 +63,13 @@ struct LongestCommonPrefixTestCase {
     std::string expected;
 };
 
+// 28. Find the Index of the First Occurrence in a String
+struct FindTheIndexOfTheFirstOccurrenceInAStringTestCase {
+    std::string haystack;
+    std::string needle;
+    int expected;
+};
+
 // 228. Summary Ranges
 struct SummaryRangesTestCase {
     std::vector<int> nums;
