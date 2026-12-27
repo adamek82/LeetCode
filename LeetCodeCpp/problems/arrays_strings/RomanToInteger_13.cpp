@@ -4,7 +4,7 @@ using namespace std;
 
 namespace {
 
-int value(char c)
+constexpr int value(char c) noexcept
 {
     switch (c) {
         case 'I': return 1;
@@ -27,13 +27,7 @@ int RomanToInteger_13::romanToInt(const string& s)
 
     for (auto it = s.rbegin(); it != s.rend(); ++it) {
         const int current = value(*it);
-
-        if (current < previous) {
-            result -= current;
-        } else {
-            result += current;
-        }
-
+        result += current < previous ? -current : current;
         previous = current;
     }
 
