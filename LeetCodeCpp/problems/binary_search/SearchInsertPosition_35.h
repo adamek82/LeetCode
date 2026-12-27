@@ -3,5 +3,5 @@
 
 class SearchInsertPosition_35 {
 public:
-    int searchInsert(std::vector<int>& nums, int target);
+    int searchInsert(const std::vector<int>& nums, int target);
 };
