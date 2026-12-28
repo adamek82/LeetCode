@@ -1,6 +1,7 @@
 #include "TestsDesign.h"
 
 #include <initializer_list>
+#include <iterator>
 #include <string>
 #include <utility>
 #include <vector>
@@ -11,6 +12,7 @@
 #include "problems/design/AllOOneDataStructure_432.h"
 #include "problems/design/ExamRoom_855.h"
 #include "problems/design/LoggerRateLimiter_359.h"
+#include "problems/design/RangeSumQueryImmutable_303.h"
 #include "problems/design/ShuffleAnArray_384.h"
 
 using namespace std;
@@ -18,6 +20,43 @@ using namespace TestCases;
 using namespace TestUtils;
 
 namespace {
+
+bool rangeSumQueryImmutable_303_tests()
+{
+    const vector<RangeSumQueryImmutableTestCase> testCases = {
+        // Problem statement example
+        {{-2, 0, 3, -5, 2, -1}, {{0, 2, 1}, {2, 5, -1}, {0, 5, -3}}},
+
+        {{5}, {{0, 0, 5}}},
+        {{-5}, {{0, 0, -5}}},
+        {{0, 0, 0, 0}, {{0, 3, 0}, {1, 2, 0}, {3, 3, 0}}},
+        {{2, 3}, {{0, 0, 2}, {1, 1, 3}, {0, 1, 5}}},
+        {{-3, -2, -1, -4}, {{0, 3, -10}, {1, 2, -3}, {0, 1, -5}, {2, 3, -5}}},
+        {{1, -1, 2, -2, 3, -3}, {{0, 5, 0}, {1, 4, 2}, {2, 3, 0}, {5, 5, -3}, {1, 4, 2}}},
+
+        // Maximum length and element magnitudes
+        {vector<int>(10'000, 100'000),
+            {{0, 9'999, 1'000'000'000}, {123, 456, 33'400'000}, {9'999, 9'999, 100'000}}},
+        {vector<int>(10'000, -100'000),
+            {{0, 9'999, -1'000'000'000}, {123, 456, -33'400'000}, {9'999, 9'999, -100'000}}}
+    };
+
+    for (int i = 0; i < ssize(testCases); ++i) {
+        const auto& tc = testCases[i];
+        const NumArray nums(tc.nums);
+
+        for (int j = 0; j < ssize(tc.queries); ++j) {
+            const auto& query = tc.queries[j];
+            const int got = nums.sumRange(query.left, query.right);
+
+            const string label = "Range Sum Query Immutable 303 Test " + to_string(i + 1)
+                + " Query " + to_string(j + 1);
+            REQUIRE_ASSERT(assertEqScalar(label, query.expected, got));
+        }
+    }
+
+    return true;
+}
 
 template <typename Logger>
 bool runLoggerRateLimiterTests(const vector<LoggerRateLimiterTestCase>& testCases, const string& name)
@@ -499,6 +538,7 @@ vector<TestRegistry::Entry> getTests()
 {
     return {
         // Core custom data structures and API-oriented implementations
+        TEST(303, "Range Sum Query - Immutable", rangeSumQueryImmutable_303_tests),
         TEST(359, "Logger Rate Limiter",      loggerRateLimiter_359_tests),
         TEST(432, "All O`one Data Structure", allOOneDataStructure_432_tests),
         TEST(855, "Exam Room",                examRoom_855_tests),

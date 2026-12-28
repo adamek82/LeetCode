@@ -7,6 +7,18 @@
 
 namespace TestCases {
 
+// 303. Range Sum Query - Immutable
+struct RangeSumQueryImmutableQuery {
+    int left;
+    int right;
+    int expected;
+};
+
+struct RangeSumQueryImmutableTestCase {
+    std::vector<int> nums;
+    std::vector<RangeSumQueryImmutableQuery> queries;
+};
+
 // 359. Logger Rate Limiter
 struct LoggerRateLimiterTestCase {
     std::vector<std::string> operations;
