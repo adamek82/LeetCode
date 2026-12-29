@@ -30,6 +30,12 @@ struct NumberOf1BitsTestCase {
     int expected;
 };
 
+// 231. Power of Two
+struct PowerOfTwoTestCase {
+    int n;
+    bool expected;
+};
+
 // 67. Add Binary
 struct AddBinaryTestCase {
     std::string a;

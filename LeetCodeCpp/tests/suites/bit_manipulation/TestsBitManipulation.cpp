@@ -1,5 +1,6 @@
 #include "TestsBitManipulation.h"
 
+#include <climits>
 #include <string>
 #include <vector>
 
@@ -9,6 +10,7 @@
 #include "problems/bit_manipulation/AddBinary_67.h"
 #include "problems/bit_manipulation/Base7_504.h"
 #include "problems/bit_manipulation/NumberOf1Bits_191.h"
+#include "problems/bit_manipulation/PowerOfTwo_231.h"
 #include "problems/bit_manipulation/SingleNumber_136.h"
 #include "problems/bit_manipulation/MissingNumber_268.h"
 
@@ -143,6 +145,37 @@ bool numberOf1Bits_191_tests()
     return true;
 }
 
+bool powerOfTwo_231_tests()
+{
+    const vector<PowerOfTwoTestCase> testCases = {
+        {1, true},
+        {16, true},
+        {3, false},
+        {0, false},
+        {-1, false},
+        {INT_MIN, false},
+        {2, true},
+        {1 << 30, true},
+        {(1 << 30) - 1, false},
+        {(1 << 30) + 1, false},
+        {INT_MAX, false},
+    };
+
+    PowerOfTwo_231 solver;
+
+    for (size_t i = 0; i < testCases.size(); ++i) {
+        const auto& tc = testCases[i];
+        const bool got = solver.isPowerOfTwo(tc.n);
+
+        const string label =
+            "Power of Two 231 Test " + to_string(i + 1) +
+            " (n=" + to_string(tc.n) + ")";
+        REQUIRE_ASSERT(assertEqScalar(label, tc.expected, got));
+    }
+
+    return true;
+}
+
 bool addBinary_67_tests()
 {
     vector<AddBinaryTestCase> testCases = {
@@ -179,6 +212,7 @@ vector<TestRegistry::Entry> getTests()
         TEST(268,  "Missing Number",   missingNumber_268_tests),
         TEST(136,  "Single Number",    singleNumber_136_tests),
         TEST(191,  "Number of 1 Bits", numberOf1Bits_191_tests),
+        TEST(231,  "Power of Two",     powerOfTwo_231_tests),
         TEST(67,   "Add Binary",       addBinary_67_tests),
     };
 }
