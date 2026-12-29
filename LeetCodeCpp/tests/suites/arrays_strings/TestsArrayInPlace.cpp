@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <climits>
+#include <iterator>
 #include <numeric>
 #include <string>
 #include <utility>
@@ -12,6 +13,7 @@
 
 #include "problems/arrays_strings/RemoveDuplicates_26.h"
 #include "problems/arrays_strings/RemoveElement_27.h"
+#include "problems/arrays_strings/MoveZeroes_283.h"
 #include "problems/arrays_strings/MergeSortedArray_88.h"
 #include "problems/arrays_strings/RemoveDuplicatesFromSortedArrayII_80.h"
 #include "problems/arrays_strings/RotateArray_189.h"
@@ -83,6 +85,49 @@ bool removeElement_27_tests()
         const string base = "Remove Element 27 Test " + to_string(i + 1);
         REQUIRE_ASSERT(assertEqScalar(base + " [k]", cases[i].expectedK, k));
         REQUIRE_ASSERT(assertEqVIntExact(base + " [elems unordered]", exp, got));
+    }
+
+    return true;
+}
+
+bool moveZeroes_283_tests()
+{
+    vector<MoveZeroesTestCase> testCases = {
+        // Problem statement examples
+        {{0, 1, 0, 3, 12}, {1, 3, 12, 0, 0}},
+        {{0}, {0}},
+
+        {{7}, {7}},
+        {{0, 0, 0, 0}, {0, 0, 0, 0}},
+        {{3, -1, 3, 2}, {3, -1, 3, 2}},
+        {{0, 0, -2, -2, 5}, {-2, -2, 5, 0, 0}},
+        {{4, 4, 0, 0}, {4, 4, 0, 0}},
+        {{0, 1, 0, 1, 0, 2}, {1, 1, 2, 0, 0, 0}},
+        {{0, INT_MIN, 0, INT_MAX, -1, 0}, {INT_MIN, INT_MAX, -1, 0, 0, 0}}
+    };
+
+    // Maximum length: zeros followed by a sequence with distinct values.
+    MoveZeroesTestCase largeCase = {vector<int>(10'000), vector<int>(10'000)};
+    iota(largeCase.nums.begin() + 5'000, largeCase.nums.end(), 1);
+    iota(largeCase.expected.begin(), largeCase.expected.begin() + 5'000, 1);
+    testCases.push_back(move(largeCase));
+
+    MoveZeroes_283 sol;
+
+    for (int i = 0; i < ssize(testCases); ++i) {
+        const auto& tc = testCases[i];
+
+        auto compacted = tc.nums;
+        sol.moveZeroes_Compact(compacted);
+        auto swapped = tc.nums;
+        sol.moveZeroes_Swap(swapped);
+        auto skipped = tc.nums;
+        sol.moveZeroes_SkipUnchangedWrites(skipped);
+
+        const string label = "Move Zeroes 283 Test " + to_string(i + 1);
+        REQUIRE_ASSERT(assertEqVIntExact(label + " [Compact]", tc.expected, compacted));
+        REQUIRE_ASSERT(assertEqVIntExact(label + " [Swap]", tc.expected, swapped));
+        REQUIRE_ASSERT(assertEqVIntExact(label + " [SkipUnchangedWrites]", tc.expected, skipped));
     }
 
     return true;
@@ -419,6 +464,7 @@ vector<TestRegistry::Entry> getTests()
         // In-place array updates and two-pointer style compaction/merge
         TEST(26,  "Remove Duplicates From Sorted Array",    removeDuplicatesFromSortedArray_26_tests),
         TEST(27,  "Remove Element",                         removeElement_27_tests),
+        TEST(283, "Move Zeroes",                            moveZeroes_283_tests),
         TEST(88,  "Merge Sorted Array",                     mergeSortedArray_88_tests),
         TEST(80,  "Remove Duplicates from Sorted Array II", removeDuplicatesFromSortedArrayII_80_tests),
         TEST(189, "Rotate Array",                          rotateArray_189_tests),
