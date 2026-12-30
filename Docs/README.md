@@ -14,6 +14,8 @@ details, and common pitfalls.
 
 Compact pre-interview refreshers.
 
+- [LeetCode — Quick Review (C++20 + SQL)](CheatSheets/LeetCode-Quick-Review.md) —
+  A compact review of algorithms, invariants, C++20 idioms, and SQL queries.
 - [Binary Search — Interview Cheat Sheet](CheatSheets/Binary_Search_Interview_Cheat_Sheet.md)
 - [Heap — Interview Cheat Sheet](CheatSheets/Heap_Interview_Cheat_Sheet.md)
 - [Recursive Backtracking — Quick Guide](CheatSheets/Recursive_Backtracking_Quick_Guide.md)

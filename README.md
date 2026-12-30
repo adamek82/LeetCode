@@ -30,6 +30,7 @@ while still showing which problems are also implemented in the other languages.
 Algorithm notes and interview refreshers are kept separately from the source code:
 
 - [Documentation index](Docs/README.md)
+- [LeetCode — quick review (C++20 + SQL)](Docs/CheatSheets/LeetCode-Quick-Review.md)
 - [Arrays & Strings — full notes](Docs/Algorithms/Arrays_Strings.md)
 - [Binary Search — full notes](Docs/Algorithms/Binary_Search.md)
 - [Arrays & Strings — interview cheat sheet](Docs/CheatSheets/Arrays_Strings_Interview_Cheat_Sheet.md)
