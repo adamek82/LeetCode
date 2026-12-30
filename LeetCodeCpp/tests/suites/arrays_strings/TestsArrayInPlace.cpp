@@ -14,6 +14,7 @@
 #include "problems/arrays_strings/RemoveDuplicates_26.h"
 #include "problems/arrays_strings/RemoveElement_27.h"
 #include "problems/arrays_strings/MoveZeroes_283.h"
+#include "problems/arrays_strings/FindAllNumbersDisappearedInAnArray_448.h"
 #include "problems/arrays_strings/MergeSortedArray_88.h"
 #include "problems/arrays_strings/RemoveDuplicatesFromSortedArrayII_80.h"
 #include "problems/arrays_strings/RotateArray_189.h"
@@ -128,6 +129,41 @@ bool moveZeroes_283_tests()
         REQUIRE_ASSERT(assertEqVIntExact(label + " [Compact]", tc.expected, compacted));
         REQUIRE_ASSERT(assertEqVIntExact(label + " [Swap]", tc.expected, swapped));
         REQUIRE_ASSERT(assertEqVIntExact(label + " [SkipUnchangedWrites]", tc.expected, skipped));
+    }
+
+    return true;
+}
+
+bool findAllNumbersDisappearedInAnArray_448_tests()
+{
+    vector<FindAllNumbersDisappearedInAnArrayTestCase> testCases = {
+        {{4, 3, 2, 7, 8, 2, 3, 1}, {5, 6}},
+        {{1, 1}, {2}},
+        {{1}, {}},
+        {{4, 3, 2, 1}, {}},
+        {{2, 2}, {1}},
+        {{1, 1, 1, 1}, {2, 3, 4}},
+        {{4, 4, 4, 4}, {1, 2, 3}},
+        {{2, 2, 2, 4, 4, 6}, {1, 3, 5}},
+        {{3, 1, 1, 5, 5}, {2, 4}},
+    };
+
+    FindAllNumbersDisappearedInAnArrayTestCase largeCase = {
+        vector<int>(100'000, 100'000), vector<int>(99'999)
+    };
+    iota(largeCase.expected.begin(), largeCase.expected.end(), 1);
+    testCases.push_back(move(largeCase));
+
+    FindAllNumbersDisappearedInAnArray_448 solver;
+
+    for (size_t i = 0; i < testCases.size(); ++i) {
+        const auto& tc = testCases[i];
+        auto nums = tc.nums;
+        const auto got = solver.findDisappearedNumbers(nums);
+
+        const string label =
+            "Find All Numbers Disappeared in an Array 448 Test " + to_string(i + 1);
+        REQUIRE_ASSERT(assertEqVIntExact(label, tc.expected, got));
     }
 
     return true;
@@ -465,6 +501,7 @@ vector<TestRegistry::Entry> getTests()
         TEST(26,  "Remove Duplicates From Sorted Array",    removeDuplicatesFromSortedArray_26_tests),
         TEST(27,  "Remove Element",                         removeElement_27_tests),
         TEST(283, "Move Zeroes",                            moveZeroes_283_tests),
+        TEST(448, "Find All Numbers Disappeared in an Array", findAllNumbersDisappearedInAnArray_448_tests),
         TEST(88,  "Merge Sorted Array",                     mergeSortedArray_88_tests),
         TEST(80,  "Remove Duplicates from Sorted Array II", removeDuplicatesFromSortedArrayII_80_tests),
         TEST(189, "Rotate Array",                          rotateArray_189_tests),

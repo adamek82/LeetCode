@@ -102,6 +102,12 @@ struct MoveZeroesTestCase {
     std::vector<int> expected;
 };
 
+// 448. Find All Numbers Disappeared in an Array
+struct FindAllNumbersDisappearedInAnArrayTestCase {
+    std::vector<int> nums;
+    std::vector<int> expected;
+};
+
 // 88. Merge Sorted Array
 struct MergeSortedArrayTestCase {
     std::vector<int> nums1;
