@@ -101,18 +101,23 @@ bool bestTimeToBuyAndSellStockII_122_tests()
 
 bool findPivotIndex_724_tests()
 {
-    vector<FindPivotIndexTestCase> cases = {
-        {{1,7,3,6,5,6},  3},     // example 1
-        {{1,2,3},       -1},     // example 2
-        {{2,1,-1},       0},     // example 3
-        {{0,0,0,0},      0},     // all zeros → first index
-        {{-1,-1,0,1,1,0}, 5}     // negatives & duplicates
+    const vector<FindPivotIndexTestCase> cases = {
+        {{1, 7, 3, 6, 5, 6}, 3},
+        {{1, 2, 3}, -1},
+        {{2, 1, -1}, 0},
+        {{0, 0, 0, 0}, 0},
+        {{-1, -1, 0, 1, 1, 0}, 5},
+        {{7}, 0},
+        {{-1, 1, 2}, 2},
+        {{-2, -1, -2}, 1},
+        {vector<int>(10000, 1000), -1},
+        {vector<int>(10000, -1000), -1},
     };
 
     FindPivotIndex_724 solver;
 
     for (size_t i = 0; i < cases.size(); ++i) {
-        int got = solver.pivotIndex(cases[i].input);
+        const int got = solver.pivotIndex(cases[i].input);
 
         const string label = "Find Pivot Index 724 Test " + to_string(i + 1);
         REQUIRE_ASSERT(assertEqScalar(label, cases[i].expected, got));
