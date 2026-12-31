@@ -1,7 +1,6 @@
 #include "MajorityElement_169.h"
 
-#include <bit>
-#include <cstdint>
+#include <limits>
 #include <unordered_map>
 
 using namespace std;
@@ -42,17 +41,16 @@ int MajorityElement_169::majorityElementHashmap(const vector<int>& nums) const
 
 int MajorityElement_169::majorityElementBitCounting(const vector<int>& nums) const
 {
-    constexpr size_t BIT_COUNT = 32;
-
+    constexpr int BIT_COUNT = numeric_limits<unsigned int>::digits;
     const size_t majorityThreshold = nums.size() / 2;
-    uint32_t result = 0;
+    unsigned int result = 0;
 
-    for (size_t bit = 0; bit < BIT_COUNT; ++bit) {
-        const uint32_t mask = uint32_t{1} << bit;
+    for (int bit = 0; bit < BIT_COUNT; ++bit) {
+        const unsigned int mask = 1u << bit;
         size_t ones = 0;
 
         for (const int num : nums) {
-            if ((static_cast<uint32_t>(num) & mask) != 0) {
+            if ((num & mask) != 0) {
                 ++ones;
             }
         }
@@ -62,5 +60,5 @@ int MajorityElement_169::majorityElementBitCounting(const vector<int>& nums) con
         }
     }
 
-    return bit_cast<int32_t>(result);
+    return static_cast<int>(result);
 }

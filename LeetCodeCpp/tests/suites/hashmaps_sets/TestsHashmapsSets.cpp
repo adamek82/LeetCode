@@ -1,6 +1,7 @@
 #include "TestsHashmapsSets.h"
 
 #include <algorithm>
+#include <limits>
 #include <numeric>
 #include <string>
 #include <utility>
@@ -291,7 +292,17 @@ bool majorityElement_169_tests()
         // Complex Case 2: Alternating majority
         {{5, 1, 5, 1, 5, 5, 5, 2, 5, 3, 5, 5}, 5},
         // Complex Case 3: Majority in large data
-        {{10, 9, 9, 10, 10, 10, 9, 10, 9, 10, 10}, 10}
+        {{10, 9, 9, 10, 10, 10, 9, 10, 9, 10, 10}, 10},
+        // Zero majority with negative values
+        {{0, -1, 0}, 0},
+        // Negative majority with all bits set
+        {{-1, 0, -1}, -1},
+        // Minimum int majority: only the highest bit is set
+        {{numeric_limits<int>::min(), numeric_limits<int>::max(), numeric_limits<int>::min()},
+            numeric_limits<int>::min()},
+        // Maximum int majority among values with different sign bits
+        {{numeric_limits<int>::max(), numeric_limits<int>::min(), 0, numeric_limits<int>::max(),
+            numeric_limits<int>::max()}, numeric_limits<int>::max()}
     };
 
     MajorityElement_169 sol;
